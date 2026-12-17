@@ -3,198 +3,225 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>وساطة الشرقية B2B | مطابقة الموردين والمشترين</title>
+  <title>شرقية B2B — وكيل ترتيب الصفقات وطلبات التسعير</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-dark: #0284c7;
-      --border: #334155;
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192232;
+      --text: #f3f6fa;
+      --muted: #9aa7b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: #263246;
+      --warn: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 20px;
+      line-height: 1.6;
+      padding: 16px;
     }
     .container {
-      max-width: 820px;
+      max-width: 760px;
       margin: 0 auto;
     }
-    header {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
+    .header {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px 22px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 12px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
     }
     h1 {
-      font-size: 1.75rem;
-      margin-bottom: 10px;
+      margin: 0 0 6px;
+      font-size: 20px;
     }
-    .subtitle {
+    .sub {
+      margin: 0;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 14px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .card h2 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-      color: var(--accent);
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .form-box {
+    .box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
-    }
-    .form-box h2 {
-      font-size: 1.25rem;
+      padding: 16px;
       margin-bottom: 14px;
     }
     label {
       display: block;
-      margin-bottom: 6px;
-      font-size: 0.92rem;
-      color: #e2e8f0;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 14px;
     }
-    input, select, textarea {
+    textarea, input, select {
       width: 100%;
-      background: var(--bg);
+      background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
       font-family: inherit;
     }
-    textarea { min-height: 90px; resize: vertical; }
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
     button {
-      width: 100%;
-      background: var(--accent);
-      color: #082f49;
-      border: none;
-      border-radius: 10px;
-      padding: 13px;
-      font-size: 1rem;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
-    button:hover { background: var(--accent-dark); color: #fff; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 22px;
+    .btn-primary {
+      background: var(--accent);
+      color: #06210f;
+      flex: 1;
+      min-width: 170px;
+    }
+    .btn-primary:hover { background: var(--accent-dark); color: #fff; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .output-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 14px;
+    }
+    .guard {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <span class="badge">المنطقة الشرقية • الدمام والخبر</span>
-      <h1>وساطة تجارية وصناعية بالعمولة بين الموردين والمشترين</h1>
-      <p class="subtitle">
-        نساعد المصانع والمقاولين والمنشآت على الوصول السريع للموردين المعتمدين للمعدات وقطع الغيار والخدمات الصناعية وفق عمولة واضحة على الصفقات المنجزة.
-      </p>
-    </header>
+    <div class="header">
+      <div class="badge">شرقية B2B • نسخة أولية نشطة</div>
+      <h1>وكيل ترتيب طلبات التسعير ومطابقة الصفقات</h1>
+      <p class="sub">اكتب تفاصيل الطلب أو الصفقة بأسلوبك الطبيعي، والوكيل يرتبها لك في صيغة عرض تسعير جاهزة للموردين.</p>
+    </div>
 
-    <section class="grid">
-      <div class="card">
-        <h2>المعدات وقطع الغيار</h2>
-        <p>تأمين عروض أسعار ومطابقة طلبات المعدات الصناعية والتشغيلية بسرعة.</p>
+    <div class="box">
+      <label for="rawInput">اكتب تفاصيل الطلب أو المحادثة هنا:</label>
+      <textarea id="rawInput" placeholder="مثال: مطلوب 40 طن حديد تسليح أو مواد تغليف صناعية للدمام خلال أسبوعين، الدفع آجل 30 يوم، ونبي أفضل سعر وتسليم سريع..."></textarea>
+
+      <div class="grid">
+        <div>
+          <label for="region">المنطقة / المدينة</label>
+          <select id="region">
+            <option value="المنطقة الشرقية (الدمام / الخبر / الجبيل)">المنطقة الشرقية (الدمام / الخبر / الجبيل)</option>
+            <option value="الرياض">الرياض</option>
+            <option value="جدة / مكة">جدة / مكة</option>
+            <option value="جميع مناطق المملكة">جميع مناطق المملكة</option>
+          </select>
+        </div>
+        <div>
+          <label for="dealType">نوع المسار</label>
+          <select id="dealType">
+            <option value="توريد صناعي / مواد خام">توريد صناعي / مواد خام</option>
+            <option value="معدات / لوجستيات">معدات / لوجستيات</option>
+            <option value="خدمات شركات (B2B)">خدمات شركات (B2B)</option>
+          </select>
+        </div>
       </div>
-      <div class="card">
-        <h2>الخدمات والمقاولات</h2>
-        <p>ربط الجهات الطالبة بمزودي الخدمات الفنية والصيانة والتوريد في الشرقية.</p>
+
+      <div class="actions">
+        <button class="btn-primary" onclick="buildRFQ()">رتّب الطلب الآن</button>
+        <button class="btn-secondary" onclick="copyResult()">نسخ الصياغة</button>
       </div>
-      <div class="card">
-        <h2>آلية العمل بالعمولة</h2>
-        <p>تنسيق مباشر وواضح للطلبات ومتابعة العروض حتى إتمام الاتفاق.</p>
+    </div>
+
+    <div class="box">
+      <label>المخرجات المرتبة (RFQ):</label>
+      <div id="resultBox" class="output-card">بانتظار إدخال تفاصيل الطلب والضغط على "رتّب الطلب الآن"...</div>
+      <div class="guard">
+        تنبيه الوساطة: لا تُرسل بيانات التواصل المباشرة للطرفين قبل توثيق اتفاقية العمولة وشروط الارتباط.
       </div>
-    </section>
-
-    <section class="form-box">
-      <h2>سجّل طلبك أو عرض التوريد</h2>
-      <form id="rfqForm">
-        <label for="role">نوع الطلب</label>
-        <select id="role" required>
-          <option value="مشتري / منشأة تطلب عرض سعر">مشتري / منشأة تطلب عرض سعر</option>
-          <option value="مورد / مزود خدمة يرغب بفرص بيع">مورد / مزود خدمة يرغب بفرص بيع</option>
-        </select>
-
-        <label for="company">اسم المنشأة أو الجهة</label>
-        <input id="company" type="text" placeholder="مثال: مصنع أو مؤسسة في الدمام" required />
-
-        <label for="phone">رقم التواصل أو واتساب</label>
-        <input id="phone" type="tel" placeholder="05xxxxxxxx" required />
-
-        <label for="details">تفاصيل المطلوب أو المنتجات المتوفرة</label>
-        <textarea id="details" placeholder="اكتب الصنف، الكمية التقريبية، والمدينة (الدمام / الخبر / الجبيل)..." required></textarea>
-
-        <button type="submit">تجهيز نص الطلب للنسخ أو الإرسال</button>
-      </form>
-      <div id="outputBox" style="display:none; margin-top:16px; background:#0f172a; border:1px solid #38bdf8; border-radius:10px; padding:14px;">
-        <p style="font-size:0.9rem; color:#38bdf8; margin-bottom:6px;">ملخص الطلب الجاهز:</p>
-        <pre id="summaryText" style="white-space:pre-wrap; font-family:inherit; font-size:0.92rem; color:#f8fafc;"></pre>
-      </div>
-    </section>
-
-    <footer>
-      منصة وساطة الشرقية B2B — نموذج أولي قيد التطوير
-    </footer>
+    </div>
   </div>
 
   <script>
-    const form = document.getElementById("rfqForm");
-    const outputBox = document.getElementById("outputBox");
-    const summaryText = document.getElementById("summaryText");
+    function buildRFQ() {
+      const raw = document.getElementById("rawInput").value.trim();
+      const region = document.getElementById("region").value;
+      const dealType = document.getElementById("dealType").value;
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const role = document.getElementById("role").value;
-      const company = document.getElementById("company").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const details = document.getElementById("details").value.trim();
+      if (!raw) {
+        document.getElementById("resultBox").textContent = "اكتب وصف الطلب أولاً حتى يرتبه الوكيل.";
+        return;
+      }
 
-      summaryText.textContent =
-        `الصفة: ${role}\n` +
-        `الجهة: ${company}\n` +
-        `الجوال: ${phone}\n` +
-        `التفاصيل: ${details}`;
-      outputBox.style.display = "block";
-    });
+      const text = `طلب عرض سعر منظم (RFQ) — شرقية B2B
+----------------------------------------
+• التصنيف: ${dealType}
+• نطاق التسليم: ${region}
+
+• ملخص المتطلبات:
+${raw}
+
+• المطلوب من المورد / المزوّد:
+1. تأكيد توفر الكمية والمواصفات الفنية المطابقة.
+2. تقديم السعر الإجمالي وسعر الوحدة (شامل/غير شامل الضريبة مع التوضيح).
+3. مدة التوريد أو التنفيذ المتوقعة من تاريخ التعميد.
+4. شروط الدفع والضمان إن وُجد.
+
+• ضوابط إتمام الصفقة:
+- يتم التنسيق المبدئي وتبادل العروض عبر الوسيط المعتمد لضمان حفظ حقوق جميع الأطراف.`;
+
+      document.getElementById("resultBox").textContent = text;
+    }
+
+    function copyResult() {
+      const content = document.getElementById("resultBox").textContent;
+      navigator.clipboard.writeText(content).then(() => {
+        alert("تم نسخ النص المرتب.");
+      });
+    }
   </script>
 </body>
 </html>
