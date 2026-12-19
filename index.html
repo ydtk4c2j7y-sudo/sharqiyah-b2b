@@ -3,107 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صفقات | وساطة B2B بالمنطقة الشرقية</title>
+  <title>صفقات — شرقية B2B</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #f4f6f9; color: #1e293b; padding: 16px; }
-    .card {
-      max-width: 520px; margin: 16px auto; background: #fff;
-      border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    }
-    h1 { margin: 0 0 6px; font-size: 22px; color: #0f172a; }
-    p.sub { margin: 0 0 20px; color: #64748b; font-size: 14px; line-height: 1.5; }
-    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1;
-      border-radius: 10px; font-size: 14px; background: #f8fafc;
-    }
-    textarea { min-height: 100px; resize: vertical; }
-    button {
-      width: 100%; margin-top: 20px; padding: 13px; border: none;
-      border-radius: 10px; background: #0f766e; color: #fff;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-    button:hover { background: #115e59; }
-    .status {
-      margin-top: 14px; padding: 12px; border-radius: 10px;
-      font-size: 14px; display: none; text-align: center;
-    }
-    .ok { background: #dcfce7; color: #166534; display: block; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .box { max-width: 640px; margin: auto; background: #1e293b; border-radius: 14px; padding: 22px; border: 1px solid #334155; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .muted { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+    .steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .step { background: #0f172a; border: 1px solid #334155; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+    .tab { padding: 12px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-weight: 700; cursor: pointer; }
+    .tab.active { background: #0284c7; border-color: #38bdf8; }
+    label { display: block; margin-top: 12px; font-size: 14px; color: #e2e8f0; }
+    input, select, textarea { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 11px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; }
+    .notice { margin-top: 14px; padding: 12px; border-radius: 10px; background: #172554; border: 1px solid #3b82f6; font-size: 13px; line-height: 1.6; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 13px; }
+    .check input { width: auto; margin-top: 3px; }
+    button.submit { width: 100%; margin-top: 16px; padding: 13px; border: 0; border-radius: 10px; background: #16a34a; color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .result { margin-top: 14px; padding: 12px; border-radius: 10px; display: none; font-size: 14px; line-height: 1.6; }
+    .ok { background: #052e16; border: 1px solid #22c55e; color: #dcfce7; }
+    .err { background: #450a0a; border: 1px solid #ef4444; color: #fee2e2; }
+    .footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid #334155; font-size: 13px; color: #cbd5e1; }
+    a { color: #38bdf8; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>صفقات — طلب تسعير B2B</h1>
-    <p class="sub">أرسل طلبك الآن، وسيقوم نظامنا الذكي بتنظيم المواصفات ومطابقتها مع أفضل الموردين في المنطقة الشرقية.</p>
+  <div class="box">
+    <h1>صفقات — شرقية B2B</h1>
+    <p class="muted">منصة وساطة تجارية بالعمولة في المنطقة الشرقية (الدمام والخبر) تربط المشترين بالموردين وتوثق مرجع الصفقة قبل فتح التواصل المباشر.</p>
 
-    <form id="rfqForm">
-      <label>اسم المشتري / الشركة</label>
-      <input type="text" id="buyer_name" required placeholder="مثال: شركة الخليج للمقاولات" />
+    <div class="steps">
+      <span class="step">1. طلب / تسجيل</span>
+      <span class="step">2. مطابقة</span>
+      <span class="step">3. مقارنة العروض</span>
+      <span class="step">4. إقرار العمولة</span>
+      <span class="step">5. إغلاق وتحصيل</span>
+    </div>
 
-      <label>رقم التواصل (واتساب أو بريد إلكتروني)</label>
-      <input type="text" id="buyer_contact" required placeholder="05XXXXXXXX" />
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabBuyer" onclick="setRole('buyer')">بوابة المشتري (طلب تسعيرة)</button>
+      <button type="button" class="tab" id="tabSupplier" onclick="setRole('supplier')">بوابة المورد (انضمام معتمد)</button>
+    </div>
 
-      <label>المدينة</label>
-      <select id="city" required>
-        <option value="الدمام">الدمام</option>
-        <option value="الخبر">الخبر</option>
-        <option value="الجبيل">الجبيل</option>
-        <option value="الظهران">الظهران</option>
-        <option value="الأحساء">الأحساء</option>
-        <option value="القطيف">القطيف</option>
+    <form id="leadForm">
+      <input type="hidden" id="role" value="buyer" />
+
+      <label>اسم الجهة أو المنشأة</label>
+      <input type="text" id="company" required placeholder="مثال: مؤسسة الخليج للتوريد" />
+
+      <label>رقم الجوال / واتساب</label>
+      <input type="tel" id="phone" required placeholder="05xxxxxxxx" />
+
+      <label>القطاع / التصنيف</label>
+      <select id="category">
+        <option value="مواد بناء ومعدات">مواد بناء ومعدات</option>
+        <option value="لوجستيات ونقل">لوجستيات ونقل</option>
+        <option value="مستلزمات بحرية وصناعية">مستلزمات بحرية وصناعية</option>
+        <option value="ضيافة وتشغيل">ضيافة وتشغيل</option>
       </select>
 
-      <label>النشاط / التصنيف</label>
-      <input type="text" id="category" required placeholder="مثال: مواد بناء، معدات سلامة، توريد عمالة..." />
+      <label>نسبة العمولة المتفق عليها مبدئياً</label>
+      <select id="commissionPct">
+        <option value="3%">3%</option>
+        <option value="5%">5%</option>
+        <option value="حسب الاتفاق">حسب الاتفاق</option>
+      </select>
 
-      <label>الكمية المطلوبة</label>
-      <input type="text" id="quantity" placeholder="مثال: 500 وحدة / 20 طن" />
+      <label id="detailsLabel">تفاصيل الطلب والكميات والموعد</label>
+      <textarea id="details" rows="4" required placeholder="اكتب الأصناف، الكميات، وموقع التسليم في الشرقية..."></textarea>
 
-      <label>تاريخ التوريد المستهدف</label>
-      <input type="date" id="target_date" />
+      <div class="notice">
+        <strong>تنبيه بيانات التواصل والعمولة:</strong> يتم إظهار أو تثبيت قناة التواصل المباشرة بين الطرفين بعد اعتماد العرض وإقرار نسبة العمولة المرتبطة برقم المرجع.
+      </div>
 
-      <label>تفاصيل الطلب والمواصفات</label>
-      <textarea id="raw_request" required placeholder="اكتب كل ما تحتاجه بطريقتك، وسيتولى الذكاء الاصطناعي ترتيبها للموردين..."></textarea>
+      <label class="check">
+        <input type="checkbox" id="agree" required />
+        <span>أوافق على اتفاقية الوساطة وإقرار العمولة وسياسة الخصوصية، وأقر بصحة البيانات المدخلة.</span>
+      </label>
 
-      <button type="submit">إرسال طلب التسعير</button>
-      <div id="statusMsg" class="status"></div>
+      <button type="submit" class="submit" id="submitBtn">إرسال وتوليد رقم المرجع</button>
     </form>
+
+    <div id="resultBox" class="result"></div>
+
+    <div class="footer">
+      <div><strong>الجهة المشغلة:</strong> صفقات — وساطة تجارية (المنطقة الشرقية) • التحقق يتم يدوياً قبل اعتماد الموردين.</div>
+      <div style="margin-top:6px;">
+        <a id="waLink" href="https://wa.me/" target="_blank" rel="noopener">تواصل عبر واتساب الأعمال</a>
+      </div>
+    </div>
   </div>
 
   <script>
-https://script.google.com/macros/s/AKfycbw2n7w8idBhk_NSwJ7RNIf4wgVthOU1zLMhTzegWpgOOkqb_pNss_PYRrxqZlo_v_G-oQ/exec
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbxd0BN3FA4khi3jxYaP95_H6nBSurzfleJ6iPhCyfgtic-91IVVFaeqEBxr4eCbZEev2g/exec";
+    const WHATSAPP_NUMBER = ""; // ضع رقم واتساب الأعمال بصيغة دولية مثل 9665xxxxxxxx
 
-    document.getElementById("rfqForm").addEventListener("submit", async (e) => {
+    function setRole(role) {
+      document.getElementById("role").value = role;
+      document.getElementById("tabBuyer").classList.toggle("active", role === "buyer");
+      document.getElementById("tabSupplier").classList.toggle("active", role === "supplier");
+      document.getElementById("detailsLabel").textContent =
+        role === "buyer"
+          ? "تفاصيل الطلب والكميات والموعد"
+          : "الأصناف التي توردها ونطاق التغطية في الشرقية";
+    }
+
+    const waEl = document.getElementById("waLink");
+    if (WHATSAPP_NUMBER) {
+      waEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("السلام عليكم، أستفسر عن منصة صفقات - شرقية B2B")}`;
+    }
+
+    document.getElementById("leadForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const status = document.getElementById("statusMsg");
+      const btn = document.getElementById("submitBtn");
+      const box = document.getElementById("resultBox");
+      btn.disabled = true;
+      btn.textContent = "جاري الإرسال...";
+      box.style.display = "none";
+
       const payload = {
-        date: new Date().toISOString().slice(0, 10),
-        buyer_name: document.getElementById("buyer_name").value,
-        buyer_contact: document.getElementById("buyer_contact").value,
-        city: document.getElementById("city").value,
+        role: document.getElementById("role").value,
+        company: document.getElementById("company").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
         category: document.getElementById("category").value,
-        quantity: document.getElementById("quantity").value,
-        target_delivery_date: document.getElementById("target_date").value,
-        raw_request: document.getElementById("raw_request").value,
-        status: "جديد"
+        commissionPct: document.getElementById("commissionPct").value,
+        details: document.getElementById("details").value.trim()
       };
 
-      if (!WEBHOOK_URL) {
-        status.className = "status ok";
-        status.textContent = "تم استلام الطلب بنجاح (وضع التجربة). تبقى فقط ربط رابط الأتمتة للإدخال التلقائي في الجدول.";
-        console.log("RFQ Payload:", payload);
-        return;
-      }
+      try {
+        // استخدام text/plain لتجنب تعقيد CORS مع Google Apps Script Web App
+        await fetch(ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
 
-      await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      status.className = "status ok";
-      status.textContent = "تم إرسال طلبك بنجاح! سيتم مراجعته ومطابقته مع الموردين قريباً.";
-      e.target.reset();
+        box.className = "result ok";
+        box.innerHTML =
+          `تم إرسال طلبك بنجاح إلى سجل <strong>صفقات</strong>.<br>` +
+          `سيتم مراجعة الطلب وتوليد مرجع المتابعة في جدول <code>Requests</code> و<code>Commissions</code>.`;
+        box.style.display = "block";
+        e.target.reset();
+        setRole("buyer");
+      } catch (err) {
+        box.className = "result err";
+        box.textContent = "تعذر الإرسال حالياً، يرجى المحاولة مرة أخرى أو التواصل عبر واتساب الأعمال.";
+        box.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال وتوليد رقم المرجع";
+      }
     });
   </script>
 </body>
