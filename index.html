@@ -5,293 +5,180 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>صفقات | منظومة الوساطة التجارية B2B</title>
   <style>
-    :root{
-      --bg:#0b1017; --card:#131b26; --card2:#182230; --line:#263447;
-      --txt:#eef3f8; --muted:#9fb0c4; --acc:#d9a441; --acc2:#22c55e; --warn:#f59e0b;
-    }
+    :root{--bg:#0b1017;--card:#131b26;--card2:#182230;--line:#263447;--txt:#eef3f8;--muted:#9fb0c4;--acc:#d9a441;--ok:#22c55e}
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Tahoma,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
-    a{color:inherit;text-decoration:none}
-    header{position:sticky;top:0;z-index:20;background:rgba(11,16,23,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-    .nav{max-width:1100px;margin:auto;padding:12px 16px;display:flex;gap:10px;align-items:center;overflow-x:auto}
-    .brand{font-weight:800;font-size:18px;color:var(--acc);white-space:nowrap;margin-left:8px}
-    .tab{border:1px solid var(--line);background:var(--card);color:var(--txt);padding:7px 12px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+    header{position:sticky;top:0;z-index:10;background:rgba(11,16,23,.95);border-bottom:1px solid var(--line)}
+    .nav{max-width:1050px;margin:auto;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;align-items:center}
+    .brand{font-weight:800;color:var(--acc);white-space:nowrap;margin-left:6px}
+    .tab{border:1px solid var(--line);background:var(--card);color:var(--txt);padding:6px 12px;border-radius:999px;font-size:13px;white-space:nowrap;cursor:pointer}
     .tab.active{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
-    main{max-width:1100px;margin:auto;padding:20px 16px 60px}
+    main{max-width:1050px;margin:auto;padding:18px 14px 60px}
     section{display:none}
     section.active{display:block}
-    .hero{background:linear-gradient(135deg,#162131,#0f1722);border:1px solid var(--line);border-radius:18px;padding:24px}
-    h1{margin:0 0 10px;font-size:28px}
-    h2{margin:0 0 12px;font-size:20px}
-    p{color:var(--muted);margin:0 0 12px}
-    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-    .btn{border:none;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+    h1{margin:0 0 8px;font-size:24px}
+    h2{margin:0 0 10px;font-size:19px}
+    p{color:var(--muted);margin:0 0 10px}
+    .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .btn{border:none;border-radius:11px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px}
     .btn-p{background:var(--acc);color:#111}
     .btn-s{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-    .kpi{font-size:22px;font-weight:800;color:var(--acc)}
-    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;background:rgba(34,197,94,.14);color:#86efac;border:1px solid rgba(34,197,94,.35)}
-    .badge-w{background:rgba(245,158,11,.14);color:#fcd34d;border-color:rgba(245,158,11,.35)}
     label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-    input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0d131c;color:var(--txt);font-size:14px}
-    textarea{min-height:95px}
-    .check{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--muted)}
+    input,select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d131c;color:var(--txt);font-size:14px}
+    textarea{min-height:85px}
+    .check{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--muted)}
     .check input{width:auto;margin-top:4px}
-    .msg{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:none}
-    .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-    .pill{padding:6px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:12px;color:var(--muted)}
-    .calc-box{background:var(--card2);border:1px dashed var(--acc);border-radius:14px;padding:14px;margin-top:12px}
-    .note{font-size:12px;color:var(--muted);margin-top:10px}
+    .msg{margin-top:12px;padding:12px;border-radius:11px;background:var(--card2);border:1px solid var(--line);display:none}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:rgba(34,197,94,.15);color:#86efac}
   </style>
 </head>
 <body>
 <header>
-  <nav class="nav" id="nav">
+  <nav class="nav">
     <span class="brand">صفقات</span>
-    <button class="tab active" data-tab="home">01 الرئيسية</button>
-    <button class="tab" data-tab="suppliers">02 دليل الموردين</button>
-    <button class="tab" data-tab="rfq">03 طلبات الشراء</button>
-    <button class="tab" data-tab="opps">04 الفرص والقطاعات</button>
-    <button class="tab" data-tab="join">06 التسجيل والانضمام</button>
-    <button class="tab" data-tab="commission">07 آلية العمولة</button>
-    <button class="tab" data-tab="legal">09 المركز القانوني</button>
+    <button class="tab active" type="button" onclick="goTab('home',this)">01 الرئيسية</button>
+    <button class="tab" type="button" onclick="goTab('suppliers',this)">02 الموردون</button>
+    <button class="tab" type="button" onclick="goTab('rfq',this)">03 طلب شراء</button>
+    <button class="tab" type="button" onclick="goTab('opps',this)">04 الفرص</button>
+    <button class="tab" type="button" onclick="goTab('join',this)">06 تسجيل مورد</button>
+    <button class="tab" type="button" onclick="goTab('comm',this)">07 العمولة</button>
+    <button class="tab" type="button" onclick="goTab('legal',this)">09 القانوني</button>
   </nav>
 </header>
 
 <main>
-  <!-- 01 الرئيسية -->
   <section id="home" class="active">
-    <div class="hero">
+    <div class="card">
       <span class="badge">وساطة تجارية B2B — المنطقة الشرقية</span>
-      <h1>منظومة «صفقات» لتحويل الفرص التجارية إلى صفقات موثقة</h1>
-      <p>نربط المشترين بالموردين المعتمدين في البناء والمعدات والمستلزمات الصناعية عبر إحالة موثقة واتفاق عمولة واضح قبل كشف التواصل المباشر.</p>
+      <h1>منظومة «صفقات»</h1>
+      <p>ربط المشترين بالموردين المعتمدين في البناء والمعدات والمستلزمات الصناعية مع توثيق الإحالة قبل كشف التواصل المباشر.</p>
       <div class="btns">
-        <button class="btn btn-p" onclick="goTab('rfq')">اطلب منتجاً أو خدمة</button>
-        <button class="btn btn-s" onclick="goTab('join')">انضم كمورد</button>
-        <button class="btn btn-s" onclick="goTab('opps')">سجّل فرصة تجارية</button>
-      </div>
-    </div>
-
-    <div class="grid">
-      <div class="card"><div class="kpi">8 مراحل</div><div>دورة صفقة من الإحالة حتى استحقاق العمولة</div></div>
-      <div class="card"><div class="kpi">0 ريال</div><div>لا تستلم صفقات أموال البضائع أو حسابات الضمان</div></div>
-      <div class="card"><div class="kpi">محمي</div><div>توثيق الموافقة قبل كشف بيانات التواصل</div></div>
-    </div>
-
-    <div class="card" style="margin-top:16px">
-      <h2>بحث سريع في الدليل</h2>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <input id="quickSearch" placeholder="ابحث باسم نشاط، مدينة، أو منتج (مثال: كابلات، الدمام، مضخات)..." />
-        <button class="btn btn-p" onclick="searchSuppliers()">بحث</button>
+        <button class="btn btn-p" type="button" onclick="openTabById('rfq')">اطلب منتجاً أو خدمة</button>
+        <button class="btn btn-s" type="button" onclick="openTabById('join')">انضم كمورد</button>
+        <button class="btn btn-s" type="button" onclick="openTabById('opps')">سجّل فرصة تجارية</button>
       </div>
     </div>
   </section>
 
-  <!-- 02 دليل الموردين -->
   <section id="suppliers">
     <div class="card">
-      <h2>02 — دليل الموردين المعتمدين</h2>
-      <p>بيانات التواصل المباشرة محجوبة لحماية الإحالة؛ يتم فتح التواصل بعد اعتماد الطلب واتفاق العمولة.</p>
-      <div class="pill-row">
-        <input id="supplierFilter" placeholder="تصفية حسب المدينة أو القطاع..." oninput="renderSuppliers()" />
+      <h2>02 — دليل الموردين</h2>
+      <p>بيانات التواصل المباشرة محجوبة لحماية الإحالة.</p>
+      <div class="grid">
+        <div class="card"><strong>مؤسسة أفق الشرقية للمعدات</strong><p>الدمام — مضخات وضواغط</p><button class="btn btn-s" type="button" onclick="openTabById('rfq')">طلب عرض سعر</button></div>
+        <div class="card"><strong>شركة الخليج لمواد البناء</strong><p>الخبر — حديد وأسمنت وكابلات</p><button class="btn btn-s" type="button" onclick="openTabById('rfq')">طلب عرض سعر</button></div>
+        <div class="card"><strong>مسار الساحل للوجستيات</strong><p>الجبيل — نقل وتخزين</p><button class="btn btn-s" type="button" onclick="openTabById('rfq')">طلب عرض سعر</button></div>
       </div>
-      <div class="grid" id="suppliersList"></div>
     </div>
   </section>
 
-  <!-- 03 طلبات الشراء -->
   <section id="rfq">
     <div class="card">
-      <h2>03 — إرسال طلب شراء (RFQ)</h2>
-      <form id="rfqForm">
-        <label>اسم الجهة أو المشتري</label>
-        <input name="name" required />
-        <label>رقم الجوال / واتساب</label>
-        <input name="phone" required />
-        <label>المدينة ومكان التسليم</label>
-        <input name="city" placeholder="الدمام / الخبر / الجبيل" required />
+      <h2>03 — إرسال طلب شراء</h2>
+      <form onsubmit="submitForm(event,'request','rfqMsg','طلب الشراء')">
+        <label>اسم الجهة أو المشتري</label><input name="name" required />
+        <label>رقم الجوال</label><input name="phone" required />
+        <label>المدينة</label><input name="city" required />
         <label>القطاع</label>
-        <select name="sector">
-          <option>مواد صناعية</option>
-          <option>معدات وآلات</option>
-          <option>مواد بناء</option>
-          <option>أغذية ومواد استهلاكية</option>
-          <option>خدمات لوجستية</option>
-        </select>
-        <label>الكمية والمواصفات والموعد المطلوب</label>
-        <textarea name="details" required></textarea>
-        <div class="check">
-          <input type="checkbox" required />
-          <span>أوافق على اتفاقية الوساطة وعدم تجاوز الوسيط وتوثيق الإحالة قبل كشف بيانات التواصل.</span>
-        </div>
-        <div class="btns"><button class="btn btn-p" type="submit">إرسال الطلب وتوليد رقم مرجعي</button></div>
+        <select name="sector"><option>مواد صناعية</option><option>معدات وآلات</option><option>مواد بناء</option><option>خدمات لوجستية</option></select>
+        <label>الكمية والمواصفات</label><textarea name="details" required></textarea>
+        <div class="check"><input type="checkbox" required /><span>أوافق على اتفاقية الوساطة وعدم تجاوز الوسيط.</span></div>
+        <div class="btns"><button class="btn btn-p" type="submit">إرسال الطلب</button></div>
       </form>
       <div class="msg" id="rfqMsg"></div>
     </div>
   </section>
 
-  <!-- 04 الفرص والقطاعات -->
   <section id="opps">
     <div class="card">
       <h2>04 — تسجيل فرصة تجارية</h2>
-      <form id="oppForm">
-        <label>اسم مقدم الفرصة</label>
-        <input name="submitter_name" required />
-        <label>رقم الجوال</label>
-        <input name="phone" required />
-        <label>نوع الفرصة</label>
-        <select name="opp_type">
-          <option>فرصة بيع بالجملة</option>
-          <option>عقد توريد</option>
-          <option>مناقصة تجارية</option>
-        </select>
-        <label>القطاع</label>
-        <select name="sector">
-          <option>مواد صناعية</option>
-          <option>معدات وآلات</option>
-          <option>مواد بناء</option>
-          <option>أغذية ومواد استهلاكية</option>
-          <option>خدمات لوجستية</option>
-        </select>
-        <label>عنوان الفرصة</label>
-        <input name="title" required />
-        <label>المدينة</label>
-        <input name="city" required />
-        <label>القيمة التقديرية (ريال)</label>
-        <input name="est_value" type="number" />
-        <label>التفاصيل والشروط</label>
-        <textarea name="details" required></textarea>
+      <form onsubmit="submitForm(event,'opportunity','oppMsg','الفرصة التجارية')">
+        <label>اسم مقدم الفرصة</label><input name="submitter_name" required />
+        <label>رقم الجوال</label><input name="phone" required />
+        <label>نوع الفرصة</label><select name="opp_type"><option>فرصة بيع بالجملة</option><option>عقد توريد</option><option>مناقصة تجارية</option></select>
+        <label>القطاع</label><select name="sector"><option>مواد صناعية</option><option>معدات وآلات</option><option>مواد بناء</option></select>
+        <label>العنوان</label><input name="title" required />
+        <label>المدينة</label><input name="city" required />
+        <label>القيمة التقديرية</label><input name="est_value" type="number" />
+        <label>التفاصيل</label><textarea name="details" required></textarea>
         <div class="btns"><button class="btn btn-p" type="submit">تسجيل الفرصة</button></div>
       </form>
       <div class="msg" id="oppMsg"></div>
     </div>
   </section>
 
-  <!-- 06 التسجيل والانضمام -->
   <section id="join">
     <div class="card">
-      <h2>06 — التسجيل والانضمام كمورد</h2>
-      <form id="supplierForm">
-        <label>اسم المنشأة</label>
-        <input name="company_name" required />
-        <label>اسم المسؤول / الممثل</label>
-        <input name="contact_name" required />
-        <label>رقم الجوال</label>
-        <input name="phone" required />
-        <label>المدينة</label>
-        <input name="city" required />
-        <label>القطاع</label>
-        <input name="sector" placeholder="معدات صناعية / مواد بناء..." required />
-        <label>المنتجات والخدمات</label>
-        <textarea name="products" required></textarea>
-        <label>مناطق التغطية</label>
-        <input name="coverage_area" placeholder="الدمام، الخبر، الجبيل، المملكة" required />
-        <label>رقم السجل التجاري (اختياري للتحقق الأولي)</label>
-        <input name="cr_number" />
-        <div class="check">
-          <input type="checkbox" required />
-          <span>أوافق على شروط التحقق التجاري واتفاقية العمولة قبل تفعيل الإحالات.</span>
-        </div>
-        <div class="btns"><button class="btn btn-p" type="submit">تسجيل المنشأة</button></div>
+      <h2>06 — تسجيل مورد</h2>
+      <form onsubmit="submitForm(event,'supplier','supplierMsg','تسجيل المنشأة')">
+        <label>اسم المنشأة</label><input name="company_name" required />
+        <label>المسؤول</label><input name="contact_name" required />
+        <label>الجوال</label><input name="phone" required />
+        <label>المدينة</label><input name="city" required />
+        <label>القطاع</label><input name="sector" required />
+        <label>المنتجات</label><textarea name="products" required></textarea>
+        <label>مناطق التغطية</label><input name="coverage_area" required />
+        <label>السجل التجاري</label><input name="cr_number" />
+        <div class="check"><input type="checkbox" required /><span>أوافق على شروط التحقق واتفاقية العمولة.</span></div>
+        <div class="btns"><button class="btn btn-p" type="submit">تسجيل</button></div>
       </form>
       <div class="msg" id="supplierMsg"></div>
     </div>
   </section>
 
-  <!-- 07 آلية العمولة -->
-  <section id="commission">
+  <section id="comm">
     <div class="card">
-      <h2>07 — آلية العمولة وحاسبة توضيحية</h2>
-      <p>تُحتسب العمولة وفق الاتفاق الموثق لكل صفقة، وتستحق عند التعميد أو التنفيذ حسب شروط الإحالة. النسبة أدناه مثال حسابي فقط.</p>
-      <label>قيمة الصفقة (ريال)</label>
-      <input id="dealAmount" type="number" value="100000" oninput="calcComm()" />
-      <label>نسبة العمولة التوضيحية (%)</label>
-      <input id="commPct" type="number" value="3" step="0.5" oninput="calcComm()" />
-      <div class="calc-box" id="calcResult"></div>
+      <h2>07 — آلية العمولة</h2>
+      <p>تُحتسب العمولة حسب الاتفاق الموثق لكل صفقة (مثال توضيحي: 100,000 × 3% = 3,000 ريال قبل الضريبة).</p>
     </div>
   </section>
 
-  <!-- 09 المركز القانوني -->
   <section id="legal">
     <div class="card">
-      <h2>09 — المركز القانوني والضوابط</h2>
-      <ul style="padding-right:18px;color:var(--muted)">
-        <li><strong>اتفاقية الوساطة:</strong> توثق الإحالة والطرف الملزم بالعمولة قبل كشف التواصل المباشر.</li>
-        <li><strong>عدم استلام أموال البضاعة:</strong> لا تستلم «صفقات» قيم البضائع أو دفعات العملاء؛ التسوية تتم بين الطرفين.</li>
-        <li><strong>عدم تجاوز الوسيط:</strong> أي تعامل ناتج عن الإحالة خلال فترة الحماية يخضع لاتفاق العمولة.</li>
-        <li><strong>النزاعات:</strong> تُراجع بناءً على سجل الإحالة والموافقات الموثقة.</li>
-      </ul>
+      <h2>09 — المركز القانوني</h2>
+      <p>لا تستلم «صفقات» قيم البضائع أو دفعات العملاء، وتُوثّق الإحالة قبل كشف بيانات التواصل.</p>
     </div>
   </section>
 </main>
 
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbziT-Go9TEHjMAiW4tt_dF5MhMb6gqUnQ9THgUiHl_4NOrUa4igyrgG4HRGCEftWw7p4A/exec";
-
-  const sampleSuppliers = [
-    {company:"مؤسسة أفق الشرقية للمعدات", city:"الدمام", sector:"معدات وآلات", products:"مضخات، ضواغط، قطع غيار صناعية", coverage:"المنطقة الشرقية", status:"تحقق أولي"},
-    {company:"شركة الخليج لمواد البناء", city:"الخبر", sector:"مواد بناء", products:"حديد، أسمنت، عوازل، كابلات", coverage:"الدمام، الخبر، الجبيل", status:"بانتظار التوثيق"},
-    {company:"مسار الساحل للخدمات اللوجستية", city:"الجبيل", sector:"خدمات لوجستية", products:"نقل ثقيل، تخزين، تفريغ موانئ", coverage:"المملكة والخليج", status:"تحقق أولي"}
-  ];
-
-  function goTab(id){
-    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.querySelector(`.tab[data-tab="${id}"]`).classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
+  function goTab(id, el){
+    document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
+    document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+    var sec = document.getElementById(id);
+    if(sec) sec.classList.add('active');
+    if(el) el.classList.add('active');
+    window.scrollTo(0,0);
   }
-  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>goTab(t.dataset.tab)));
-
-  function renderSuppliers(forcedQuery){
-    const q = (forcedQuery ?? document.getElementById('supplierFilter').value).trim().toLowerCase();
-    const list = sampleSuppliers.filter(s => !q || `${s.company} ${s.city} ${s.sector} ${s.products}`.toLowerCase().includes(q));
-    document.getElementById('suppliersList').innerHTML = list.map(s=>`
-      <div class="card">
-        <span class="badge ${s.status.includes('انتظار')?'badge-w':''}">${s.status}</span>
-        <h3 style="margin:8px 0 4px">${s.company}</h3>
-        <div class="note">${s.city} — ${s.sector}</div>
-        <p style="margin-top:8px">${s.products}</p>
-        <div class="note">التغطية: ${s.coverage}</div>
-        <div class="btns"><button class="btn btn-s" onclick="goTab('rfq')">طلب عرض سعر عبر المنصة</button></div>
-      </div>
-    `).join('') || '<p>لا توجد نتائج مطابقة.</p>';
+  function openTabById(id){
+    var tabs = document.querySelectorAll('.tab');
+    var map = {home:0,suppliers:1,rfq:2,opps:3,join:4,comm:5,legal:6};
+    goTab(id, tabs[map[id]] || null);
   }
-  function searchSuppliers(){
-    const q = document.getElementById('quickSearch').value;
-    document.getElementById('supplierFilter').value = q;
-    goTab('suppliers');
-    renderSuppliers(q);
-  }
-
-  function calcComm(){
-    const amt = Number(document.getElementById('dealAmount').value || 0);
-    const pct = Number(document.getElementById('commPct').value || 0);
-    const comm = amt * (pct/100);
-    const vat = comm * 0.15;
-    document.getElementById('calcResult').innerHTML = `
-      <div>العمولة التقديرية (قبل الضريبة): <strong>${comm.toLocaleString()} ريال</strong></div>
-      <div>ضريبة القيمة المضافة (15% إن طُبقت): <strong>${vat.toLocaleString()} ريال</strong></div>
-      <div>الإجمالي التقديري: <strong>${(comm+vat).toLocaleString()} ريال</strong></div>
-    `;
-  }
-
-  async function sendPayload(payload, boxId, label){
-    const box = document.getElementById(boxId);
+  function submitForm(e, type, boxId, label){
+    e.preventDefault();
+    var box = document.getElementById(boxId);
     box.style.display = 'block';
-    box.textContent = 'جاري الإرسال وتسجيل المرجع...';
-    const prefix = payload.type === 'supplier' ? 'SP' : payload.type === 'opportunity' ? 'OP' : 'SQ';
-    const approxRef = `${prefix}-${String(Date.now()).slice(-4)}`;
-    try{
-      await fetch(API_URL, {
-        method:'POST',
-        mode:'no-cors',
-        headers:{'Content-Type':'text/plain;charset=utf-8'},
-        body: JSON.stringify(payload)
-      });
-      box.innerHTML = `تم إرسال ${label} إلى النظام — مرجع متابعة مبدئي: <strong>${approxRef}</strong>. تحقق من جدول Google Sheets لتأكيد الصف والرقم المعتمد.`;
-    }catch(e){
-      box.innerHTML = `تعذر الإرسال حالياً. راجع رابط /exec وصلاحيات النشر (Anyone) في Apps Script.`;
-    }
+    box.textContent = 'جاري الإرسال...';
+    var data = {type: type};
+    new FormData(e.target).forEach(function(v, k){ data[k] = v; });
+    var prefix = type === 'supplier' ? 'SP' : type === 'opportunity' ? 'OP' : 'SQ';
+    var ref = prefix + '-' + String(Date.now()).slice(-4);
+    fetch(API_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(data)
+    }).then(function(){
+      box.innerHTML = 'تم إرسال ' + label + ' — مرجع متابعة: <strong>' + ref + '</strong>. راجع جدول Google Sheets للتأكيد.';
+      e.target.reset();
+    }).catch(function(){
+      box.innerHTML = 'تعذر الإرسال، راجع صلاحيات النشر (Anyone) في Apps Script.';
+    });
   }
+</script>
+</body>
+</html>
