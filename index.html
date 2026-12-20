@@ -281,44 +281,17 @@
     const box = document.getElementById(boxId);
     box.style.display = 'block';
     box.textContent = 'جاري الإرسال وتسجيل المرجع...';
+    const prefix = payload.type === 'supplier' ? 'SP' : payload.type === 'opportunity' ? 'OP' : 'SQ';
+    const approxRef = `${prefix}-${String(Date.now()).slice(-4)}`;
     try{
-      const res = await fetch(API_URL, {
+      await fetch(API_URL, {
         method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify(payload)
       });
-      const text = await res.text();
-      let data = {};
-      try{ data = JSON.parse(text); }catch(_){}
-      const ref = data.ref_id ? ` — الرقم المرجعي: <strong>${data.ref_id}</strong>` : '';
-      box.innerHTML = `تم استلام ${label} بنجاح${ref}.`;
+      box.innerHTML = `تم إرسال ${label} إلى النظام — مرجع متابعة مبدئي: <strong>${approxRef}</strong>. تحقق من جدول Google Sheets لتأكيد الصف والرقم المعتمد.`;
     }catch(e){
-      box.innerHTML = `تعذر الإرسال حالياً. تحقق من صلاحيات النشر (Anyone) في Apps Script.`;
+      box.innerHTML = `تعذر الإرسال حالياً. راجع رابط /exec وصلاحيات النشر (Anyone) في Apps Script.`;
     }
   }
-
-  document.getElementById('rfqForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.target));
-    sendPayload({type:'request', ...f}, 'rfqMsg', 'طلب الشراء');
-    e.target.reset();
-  });
-
-  document.getElementById('oppForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.target));
-    sendPayload({type:'opportunity', ...f}, 'oppMsg', 'الفرصة التجارية');
-    e.target.reset();
-  });
-
-  document.getElementById('supplierForm').addEventListener('submit', e=>{
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(e.target));
-    sendPayload({type:'supplier', ...f}, 'supplierMsg', 'تسجيل المنشأة');
-    e.target.reset();
-  });
-
-  renderSuppliers();
-  calcComm();
-</script>
-</body>
-</html>
