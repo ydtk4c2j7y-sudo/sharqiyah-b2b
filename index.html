@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --navy: #0B1F3A;
@@ -18,252 +19,96 @@
       --text: #1E293B;
       --muted: #64748B;
       --border: #E2E8F0;
-      --gold: #D97706;
-      --danger: #DC2626;
       --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); line-height: 1.65; }
     a { text-decoration: none; color: inherit; }
 
-    /* Header */
-    header {
-      background: var(--navy);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(11, 31, 58, 0.18);
-    }
-    .nav-wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    header { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 16px rgba(11, 31, 58, 0.18); }
+    .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-text h1 { font-size: 1.25rem; font-weight: 800; line-height: 1.2; color: #fff; }
     .brand-text span { font-size: 0.78rem; color: #94A3B8; display: block; }
-    .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .nav-links a { font-size: 0.9rem; color: #E2E8F0; font-weight: 500; transition: 0.2s; }
-    .nav-links a:hover { color: #34D399; }
-    .btn-nav {
-      background: var(--emerald);
-      color: #fff !important;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-weight: 700 !important;
-      font-size: 0.85rem !important;
-    }
+    .nav-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { font-size: 0.88rem; color: #E2E8F0; font-weight: 500; }
+    .btn-nav { background: var(--emerald); color: #fff !important; padding: 7px 14px; border-radius: 8px; font-weight: 700 !important; font-size: 0.84rem !important; }
 
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-      color: #fff;
-      padding: 48px 18px 56px;
-      text-align: center;
-    }
+    .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: #fff; padding: 48px 18px 54px; text-align: center; }
     .hero-inner { max-width: 820px; margin: 0 auto; }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(14, 159, 110, 0.2);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      color: #6EE7B7;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .hero h2 { font-size: 2rem; font-weight: 800; margin-bottom: 14px; line-height: 1.35; }
-    .hero p { font-size: 1.05rem; color: #CBD5E1; margin-bottom: 26px; }
+    .hero-badge { display: inline-block; background: rgba(14,159,110,0.2); border: 1px solid rgba(52,211,153,0.45); color: #6EE7B7; padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 16px; }
+    .hero h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 14px; line-height: 1.35; }
+    .hero p { font-size: 1.02rem; color: #CBD5E1; margin-bottom: 24px; }
     .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      border: none;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 0.94rem; border: none; cursor: pointer; transition: 0.2s; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--emerald); color: #fff; }
     .btn-primary:hover { background: var(--emerald-dark); }
     .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
-    .btn-outline:hover { background: rgba(255,255,255,0.2); }
 
-    /* Sections */
-    section { padding: 48px 18px; }
+    section { padding: 44px 18px; }
     .container { max-width: 1180px; margin: 0 auto; }
-    .section-head { text-align: center; max-width: 680px; margin: 0 auto 30px; }
-    .section-head h3 { font-size: 1.55rem; color: var(--navy); font-weight: 800; margin-bottom: 6px; }
-    .section-head p { color: var(--muted); font-size: 0.95rem; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 28px; }
+    .section-head h3 { font-size: 1.5rem; color: var(--navy); font-weight: 800; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); font-size: 0.94rem; }
 
-    /* Highlights */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03); }
     .card h4 { color: var(--navy); font-size: 1.1rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.92rem; }
 
-    /* Commission Box */
-    .commission-box {
-      background: #ECFDF5;
-      border: 1px solid #A7F3D0;
-      border-radius: var(--radius);
-      padding: 22px;
-      margin-top: 24px;
-    }
-    .commission-box h4 { color: var(--emerald-dark); font-size: 1.1rem; margin-bottom: 10px; }
+    .commission-box { background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: var(--radius); padding: 20px; margin-top: 22px; }
+    .commission-box h4 { color: var(--emerald-dark); font-size: 1.08rem; margin-bottom: 10px; }
     .commission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .comm-item { background: #fff; border-radius: 10px; padding: 14px; border: 1px solid #D1FAE5; }
-    .comm-item strong { display: block; color: var(--navy); font-size: 0.95rem; margin-bottom: 4px; }
-    .comm-item span { font-size: 0.86rem; color: var(--muted); }
+    .comm-item strong { display: block; color: var(--navy); font-size: 0.94rem; margin-bottom: 4px; }
+    .comm-item span { font-size: 0.85rem; color: var(--muted); }
 
-    /* Market Cards */
-    .filter-bar { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-    .filter-btn {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
-    .badge-open { background: #DCFCE7; color: #166534; }
-    .badge-review { background: #FEF3C7; color: #92400E; }
-    .market-meta { font-size: 0.84rem; color: var(--muted); margin: 10px 0 14px; display: flex; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 10px; }
-
-    /* Forms */
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.94rem;
-      background: #F8FAFC;
-      color: var(--text);
-    }
+    .form-group { margin-bottom: 13px; }
+    label { display: block; font-size: 0.87rem; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; font-size: 0.93rem; background: #F8FAFC; color: var(--text); }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--emerald); background: #fff; }
-    .checkbox-row { display: flex; gap: 8px; align-items: flex-start; font-size: 0.84rem; color: var(--text); margin: 14px 0; }
+    .checkbox-row { display: flex; gap: 8px; align-items: flex-start; font-size: 0.84rem; color: var(--text); margin: 13px 0; }
     .checkbox-row input { width: auto; margin-top: 4px; }
-    .status-msg {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      border-radius: 9px;
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
+
+    .status-msg { display: none; margin-top: 12px; padding: 12px; border-radius: 9px; font-size: 0.89rem; font-weight: 700; }
     .status-success { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
     .status-error { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
 
-    /* Footer */
-    footer { background: var(--navy); color: #CBD5E1; padding: 38px 18px 24px; }
-    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
+    .badge-open { background: #DCFCE7; color: #166534; }
+    .badge-review { background: #FEF3C7; color: #92400E; }
+
+    .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    th { background: #F8FAFC; color: var(--navy); font-weight: 800; }
+
+    footer { background: var(--navy); color: #CBD5E1; padding: 36px 18px 22px; }
+    .footer-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
     footer h4 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
-    footer p, footer li { font-size: 0.86rem; color: #CBD5E1; list-style: none; margin-bottom: 6px; }
-    .legal-links button {
-      background: none;
-      border: none;
-      color: #6EE7B7;
-      font-size: 0.86rem;
-      cursor: pointer;
-      padding: 2px 0;
-      text-decoration: underline;
-      display: block;
-      margin-bottom: 6px;
-    }
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 24px auto 0;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      text-align: center;
-      font-size: 0.8rem;
-      color: #94A3B8;
-    }
+    footer p { font-size: 0.86rem; margin-bottom: 6px; }
+    .legal-links button { background: none; border: none; color: #6EE7B7; font-size: 0.86rem; cursor: pointer; padding: 2px 0; text-decoration: underline; display: block; margin-bottom: 6px; }
+    .footer-bottom { max-width: 1180px; margin: 22px auto 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.12); text-align: center; font-size: 0.8rem; color: #94A3B8; }
 
-    /* Floating WhatsApp */
-    .wa-float {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      background: #25D366;
-      color: #fff;
-      padding: 11px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
-      z-index: 99;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .wa-float { position: fixed; bottom: 18px; left: 18px; background: #25D366; color: #fff; padding: 11px 16px; border-radius: 999px; font-weight: 800; font-size: 0.88rem; box-shadow: 0 6px 20px rgba(37,211,102,0.35); z-index: 99; }
 
-    /* Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 31, 58, 0.72);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: #fff;
-      max-width: 560px;
-      width: 100%;
-      border-radius: 14px;
-      padding: 22px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-    .modal-box h4 { color: var(--navy); font-size: 1.2rem; margin-bottom: 10px; }
-    .modal-box p { font-size: 0.9rem; color: var(--text); margin-bottom: 10px; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(11,31,58,0.72); z-index: 200; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #fff; max-width: 540px; width: 100%; border-radius: 14px; padding: 22px; max-height: 85vh; overflow-y: auto; }
+    .modal-box h4 { color: var(--navy); font-size: 1.15rem; margin-bottom: 10px; }
+    .modal-box p { font-size: 0.9rem; margin-bottom: 10px; }
     .close-btn { background: var(--navy); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 700; margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand">
-        <!-- شعار صفقات المدمج (أزرق كحلي وأخضر زمردي) -->
-        <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار صفقات">
+        <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار صفقات">
           <rect width="64" height="64" rx="14" fill="#0E9F6E"/>
           <path d="M18 33L27 42L46 22" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="48" cy="18" r="4" fill="#FDE68A"/>
@@ -275,147 +120,84 @@
       </a>
       <nav class="nav-links">
         <a href="#market">سوق التوريد</a>
-        <a href="#commission">العمولة والآلية</a>
-        <a href="#buyer-form">طلب تسعير</a>
+        <a href="#forms">الطلبات والتسجيل</a>
+        <a href="#quote-section">تقديم عرض سعر</a>
         <a href="#supplier-form" class="btn-nav">تسجيل مورد</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div class="hero-inner">
       <span class="hero-badge">الدمام • الخبر • الجبيل • الصناعية الأولى والثانية</span>
-      <h2>نربط المقاولين والمصانع بموردين معتمدين في قطاع البناء والمعدات والصناعة</h2>
-      <p>اطلب عرض سعر مجاناً خلال ساعات بدون أي عمولة على المشتري، واحصل على عروض توريد مباشرة ومنظمة من منشآت مسجّلة في المنطقة الشرقية.</p>
+      <h2>نربط المقاولين والمصانع بموردين معتمدين في البناء والمعدات والصناعة</h2>
+      <p>ارفع طلب الشراء مجاناً (0% عمولة على المشتري)، ويُحفظ طلبك برقم مرجعي فريد في قاعدة البيانات لمتابعة عروض الأسعار والتعميد.</p>
       <div class="hero-actions">
-        <a href="#buyer-form" class="btn btn-primary">ارفع طلب شراء / تسعير (مجاناً)</a>
-        <a href="#supplier-form" class="btn btn-outline">انضم كمورد واستقبل الطلبات</a>
+        <a href="#buyer-form" class="btn btn-primary">رفع طلب شراء / تسعير (مجاناً)</a>
+        <a href="#supplier-form" class="btn btn-outline">تسجيل مورد جديد</a>
       </div>
     </div>
   </section>
 
-  <!-- How it works + Unified Commission -->
   <section id="commission">
     <div class="container">
-      <div class="section-head">
-        <h3>كيف تعمل منصة «صفقات»؟</h3>
-        <p>آلية واضحة، رسمية، وتحفظ حقوق جميع الأطراف بدون رسوم اشتراك أو تعقيدات</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h4>1. رفع طلب التسعير (مجاني)</h4>
-          <p>يرسل المشتري مواصفات المواد أو المعدات والكمية وموقع التسليم في الشرقية، دون دفع أي رسوم أو عمولات.</p>
-        </div>
-        <div class="card">
-          <h4>2. المطابقة وإرسال العروض</h4>
-          <p>نطابق الطلب مع الموردين المسجّلين في التخصص المناسب ونقدم للمشتري عروض أسعار واضحة ومنافسة للمقارنة.</p>
-        </div>
-        <div class="card">
-          <h4>3. الترسية وتعميد الشراء (PO)</h4>
-          <p>يتم التعاقد والتسليم مباشرة بين المشتري والمورد. لا نستلم أموال البضائع ولا نحتجز دفعات العملاء.</p>
-        </div>
-      </div>
-
-      <div class="commission-box">
-        <h4>سياسة العمولة الموحدة (شفافية كاملة)</h4>
+      <div class="commission-box" style="margin-top:0;">
+        <h4>سياسة العمولة الموحدة (3% على المورد فقط)</h4>
         <div class="commission-grid">
           <div class="comm-item">
             <strong>من يدفع العمولة؟</strong>
-            <span><strong>المورد فقط</strong> بنسبة <strong>3%</strong> من قيمة الطلب الصافية (قبل الضريبة). <strong>المشتري: 0% مجاني بالكامل.</strong></span>
+            <span><strong>المورد فقط (3%)</strong> من صافي قيمة الطلب قبل الضريبة. <strong>المشتري: 0% مجاني بالكامل.</strong></span>
           </div>
           <div class="comm-item">
-            <strong>متى تُستحق العمولة؟</strong>
-            <span>تُستحق فقط بعد <strong>الترسية وإصدار تعميد الشراء الرسمي (PO)</strong> أو توقيع عقد التوريد الفعلي بين الطرفين.</span>
+            <strong>متى تُستحق؟</strong>
+            <span>فقط عند <strong>الترسية وإصدار تعميد الشراء الرسمي (PO)</strong> أو توقيع عقد التوريد الفعلي.</span>
           </div>
           <div class="comm-item">
-            <strong>عند الإلغاء أو عدم التنفيذ</strong>
-            <span><strong>لا تُستحق أي عمولة (0 ريال)</strong> في حال إلغاء الطلب أو عدم الاتفاق على السعر أو عدم اكتمال التوريد.</span>
+            <strong>عند الإلغاء</strong>
+            <span><strong>0 ريال</strong> في حال إلغاء الطلب أو عدم الاتفاق أو عدم تنفيذ التوريد.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Active Market Section -->
-  <section id="market" style="background: #EEF2F7;">
+  <section id="market" style="background:#EEF2F7;">
     <div class="container">
       <div class="section-head">
-        <h3>سوق التوريد والطلبات النشطة بالشرقية</h3>
-        <p>فئات توريد وطلبات استرشادية متاحة حالياً لاستقبال عروض الأسعار (يتم التحقق من السجل التجاري لكل مورد قبل الترسية)</p>
+        <h3>سوق التوريد والطلبات بالشرقية</h3>
+        <p>فئات توريد متاحة حالياً لاستقبال طلبات الشراء وعروض الأسعار</p>
       </div>
-
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterMarket('all', this)">الكل</button>
-        <button class="filter-btn" onclick="filterMarket('building', this)">مواد البناء</button>
-        <button class="filter-btn" onclick="filterMarket('equipment', this)">معدات ثقيلة</button>
-        <button class="filter-btn" onclick="filterMarket('safety', this)">مستلزمات صناعية وسلامة</button>
-      </div>
-
-      <div class="grid-3" id="marketGrid">
-        <div class="card market-card" data-cat="building">
-          <span class="badge badge-open">متاح للتسعير • نموذج سوق</span>
-          <h4>حديد تسليح ومواد إنشائية (سابك / وطني)</h4>
-          <p>توريد كميات للمقاولين والمشاريع التجارية بمختلف المقاسات مع خدمة التوصيل للموقع.</p>
-          <div class="market-meta"><span>📍 الدمام / الخبر</span><span>الحالة: توريد تحت الطلب</span></div>
-          <a href="#buyer-form" class="btn btn-primary" style="width:100%; padding:9px;">اطلب تسعيرة لهذا البند</a>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-open">متاح للتسعير</span>
+          <h4>حديد تسليح ومواد إنشائية</h4>
+          <p>توريد كميات للمقاولين والمشاريع التجارية في الدمام والخبر مع خدمة التوصيل للموقع.</p>
         </div>
-
-        <div class="card market-card" data-cat="equipment">
-          <span class="badge badge-open">متاح للتسعير • نموذج سوق</span>
-          <h4>تأجير رافعات شوكية ومولدات كهرباء</h4>
-          <p>تأجير يومي وشهري للمصانع ومواقع الإنشاء مع صيانة دورية وخيار السائق أو بدون.</p>
-          <div class="market-meta"><span>📍 الجبيل / الصناعية الثانية</span><span>الحالة: توريد تحت الطلب</span></div>
-          <a href="#buyer-form" class="btn btn-primary" style="width:100%; padding:9px;">اطلب تسعيرة لهذا البند</a>
+        <div class="card">
+          <span class="badge badge-open">متاح للتسعير</span>
+          <h4>تأجير معدات ثقيلة ورافعات</h4>
+          <p>تأجير يومي وشهري للرافعات الشوكية والمولدات الكهربائية للمصانع ومواقع الإنشاء بالجبيل والدمام.</p>
         </div>
-
-        <div class="card market-card" data-cat="safety">
-          <span class="badge badge-review">موردون مسجّلون • قيد المراجعة</span>
-          <h4>مستلزمات السلامة المهنية ومعدات الحماية (PPE)</h4>
-          <p>أحذية سلامة، خوذ، سترات عاكسة، وطفايات حريق معتمدة للمشاريع والمستودعات.</p>
-          <div class="market-meta"><span>📍 الدمام / الصناعية الأولى</span><span>الحالة: متاح للعروض</span></div>
-          <a href="#buyer-form" class="btn btn-primary" style="width:100%; padding:9px;">اطلب تسعيرة لهذا البند</a>
-        </div>
-
-        <div class="card market-card" data-cat="building">
-          <span class="badge badge-open">متاح للتسعير • نموذج سوق</span>
-          <h4>كابلات كهربائية وأدوات سباكة بالجملة</h4>
-          <p>توريد للمشاريع السكنية والتجارية حسب جدول الكميات (BOQ) من وكلاء وموزعين.</p>
-          <div class="market-meta"><span>📍 الخبر / الظهران</span><span>الحالة: توريد تحت الطلب</span></div>
-          <a href="#buyer-form" class="btn btn-primary" style="width:100%; padding:9px;">اطلب تسعيرة لهذا البند</a>
-        </div>
-
-        <div class="card market-card" data-cat="equipment">
-          <span class="badge badge-open">متاح للتسعير • نموذج سوق</span>
-          <h4>سقالات معدنية وشدات خشبية</h4>
-          <p>بيع وتأجير سقالات ومستلزمات تثبيت مطابقة لمعايير السلامة للمشاريع.</p>
-          <div class="market-meta"><span>📍 الدمام / طريق الجبيل</span><span>الحالة: توريد تحت الطلب</span></div>
-          <a href="#buyer-form" class="btn btn-primary" style="width:100%; padding:9px;">اطلب تسعيرة لهذا البند</a>
-        </div>
-
-        <div class="card market-card" data-cat="safety">
-          <span class="badge badge-review">موردون مسجّلون • قيد المراجعة</span>
-          <h4>عدد صناعية وقطع غيار ميكانيكية</h4>
-          <p>توريد مستلزمات الورش والمصانع والعدد اليدوية والكهربائية بالجملة.</p>
-          <div class="market-meta"><span>📍 المنطقة الشرقية</span><span>الحالة: متاح للعروض</span></div>
-          <a href="#buyer-form" class="btn btn-primary" style="width:100%; padding:9px;">اطلب تسعيرة لهذا البند</a>
+        <div class="card">
+          <span class="badge badge-review">موردون قيد المراجعة</span>
+          <h4>مستلزمات السلامة والعدد الصناعية</h4>
+          <p>معدات الحماية الشخصية (PPE) وطفايات الحريق والعدد الصناعية بالجملة للمشاريع والمستودعات.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Forms Section -->
   <section id="forms">
     <div class="container">
       <div class="grid-2">
 
         <!-- Buyer RFQ Form -->
         <div class="card" id="buyer-form">
-          <h4 style="font-size:1.3rem; margin-bottom:4px;">نموذج طلب شراء / تسعير (للمشتري)</h4>
-          <p style="margin-bottom:16px;">الخدمة <strong>مجانية بالكامل (0% عمولة)</strong> للمشترين والمقاولين والمصانع.</p>
+          <h4 style="font-size:1.25rem; margin-bottom:4px;">طلب شراء / تسعير (للمشتري)</h4>
+          <p style="margin-bottom:14px;">مجاني بالكامل (0% عمولة). يُحفظ الطلب أولاً في قاعدة البيانات قبل فتح واتساب.</p>
           <form id="rfqForm">
             <div class="form-group">
-              <label>اسم المشتري / الشركة أو المؤسسة *</label>
+              <label>اسم المشتري / الشركة *</label>
               <input type="text" id="b_name" required placeholder="مثال: شركة مقاولات الشرقية" />
             </div>
             <div class="form-group">
@@ -423,7 +205,7 @@
               <input type="tel" id="b_phone" required placeholder="05XXXXXXXX" />
             </div>
             <div class="form-group">
-              <label>المدينة وموقع التسليم *</label>
+              <label>المدينة *</label>
               <select id="b_city" required>
                 <option value="الدمام">الدمام</option>
                 <option value="الخبر">الخبر</option>
@@ -436,41 +218,40 @@
             <div class="form-group">
               <label>التصنيف *</label>
               <select id="b_cat" required>
-                <option value="مواد البناء والإنشاءات">مواد البناء والإنشاءات</option>
-                <option value="المعدات الثقيلة والتأجير">المعدات الثقيلة والتأجير</option>
-                <option value="المستلزمات الصناعية والسلامة">المستلزمات الصناعية والسلامة</option>
-                <option value="الكهرباء والسباكة بالجملة">الكهرباء والسباكة بالجملة</option>
-                <option value="أخرى">أخرى</option>
+                <option value="مواد البناء">مواد البناء</option>
+                <option value="معدات ثقيلة">معدات ثقيلة</option>
+                <option value="مستلزمات صناعية وسلامة">مستلزمات صناعية وسلامة</option>
+                <option value="كهرباء وسباكة">كهرباء وسباكة</option>
               </select>
             </div>
             <div class="form-group">
-              <label>تفاصيل الطلب والكمية والمواصفات *</label>
-              <textarea id="b_details" rows="3" required placeholder="اذكر الصنف، الكمية، والموعد المطلوب للتوريد..."></textarea>
+              <label>تفاصيل الطلب والكمية *</label>
+              <textarea id="b_details" rows="3" required placeholder="اذكر الصنف، الكمية، وموعد التسليم المطلوب..."></textarea>
             </div>
             <div class="checkbox-row">
               <input type="checkbox" id="b_agree" required />
-              <label for="b_agree" style="font-weight:500; margin:0;">أقر بأن رفع طلب التسعير مجاني للمشتري، وأوافق على سياسة الخصوصية ومشاركة المواصفات مع الموردين المسجّلين بغرض التسعير فقط.</label>
+              <label for="b_agree" style="font-weight:500; margin:0;">أقر بأن رفع الطلب مجاني للمشتري وأوافق على سياسة الخصوصية.</label>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">إرسال طلب التسعير وتوليد رقم مرجعي</button>
+            <button type="submit" id="rfqSubmitBtn" class="btn btn-primary" style="width:100%;">حفظ طلب الشراء في النظام</button>
             <div id="buyerStatus" class="status-msg"></div>
           </form>
         </div>
 
-        <!-- Supplier Onboarding Form -->
+        <!-- Supplier Form (No self-verification checkbox!) -->
         <div class="card" id="supplier-form">
-          <h4 style="font-size:1.3rem; margin-bottom:4px;">تسجيل مورد جديد (مجاني بدون اشتراك)</h4>
-          <p style="margin-bottom:16px;">استقبل طلبات شراء جادة من المنطقة الشرقية؛ العمولة <strong>3% فقط عند التعميد (PO)</strong>.</p>
+          <h4 style="font-size:1.25rem; margin-bottom:4px;">تسجيل مورد جديد</h4>
+          <p style="margin-bottom:14px;">تُسجل جميع المنشآت الجديدة بحالة <strong>«قيد المراجعة»</strong> ولا تُوثّق إلا بعد تحقق الإدارة.</p>
           <form id="supForm">
             <div class="form-group">
               <label>اسم المنشأة التجارية *</label>
               <input type="text" id="s_name" required placeholder="مثال: مؤسسة الخليج للتوريدات" />
             </div>
             <div class="form-group">
-              <label>رقم السجل التجاري (للمراجعة والتحقق) *</label>
+              <label>رقم السجل التجاري *</label>
               <input type="text" id="s_cr" required placeholder="10 أو 15 رقم" />
             </div>
             <div class="form-group">
-              <label>رقم جوال مسؤول المبيعات / الواتساب *</label>
+              <label>جوال مسؤول المبيعات *</label>
               <input type="tel" id="s_phone" required placeholder="05XXXXXXXX" />
             </div>
             <div class="form-group">
@@ -479,19 +260,18 @@
                 <option value="الدمام">الدمام</option>
                 <option value="الخبر">الخبر</option>
                 <option value="الجبيل">الجبيل</option>
-                <option value="الظهران">الظهران</option>
                 <option value="الأحساء">الأحساء</option>
               </select>
             </div>
             <div class="form-group">
-              <label>أبرز المنتجات / الخدمات التي توفرونها *</label>
-              <textarea id="s_products" rows="3" required placeholder="مثال: حديد، أسمنت، سقالات، مستلزمات سلامة..."></textarea>
+              <label>المنتجات / الخدمات *</label>
+              <textarea id="s_products" rows="3" required placeholder="مثال: حديد تسليح، سقالات، مستلزمات سلامة..."></textarea>
             </div>
             <div class="checkbox-row">
               <input type="checkbox" id="s_agree" required />
-              <label for="s_agree" style="font-weight:500; margin:0;">أوافق على اتفاقية الوساطة: عمولة المنصة <strong>3% تُستحق فقط عند الترسية وإصدار تعميد الشراء (PO)</strong>، و<strong>0 ريال</strong> في حال إلغاء الطلب أو عدم التنفيذ.</label>
+              <label for="s_agree" style="font-weight:500; margin:0;">أوافق على عمولة المنصة <strong>3% تُستحق فقط عند الترسية وإصدار (PO)</strong> و<strong>0 ريال</strong> عند الإلغاء.</label>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; background: var(--navy);">تسجيل المنشأة وإرسال للمراجعة</button>
+            <button type="submit" id="supSubmitBtn" class="btn btn-primary" style="width:100%; background:var(--navy);">إرسال طلب التسجيل للمراجعة</button>
             <div id="supplierStatus" class="status-msg"></div>
           </form>
         </div>
@@ -500,7 +280,38 @@
     </div>
   </section>
 
-  <!-- Footer with Legal Identity -->
+  <!-- Supplier Quote Submission (Completing the Brokerage Cycle) -->
+  <section id="quote-section" style="background:#EEF2F7;">
+    <div class="container">
+      <div class="section-head">
+        <h3>تقديم عرض سعر لمورد مسجّل</h3>
+        <p>اربط عرض السعر برقم طلب الشراء المرجعي ليُحفظ في جدول العروض (`quotes`) للمقارنة والترسية</p>
+      </div>
+      <div class="card" style="max-width:640px; margin:0 auto;">
+        <form id="quoteForm">
+          <div class="form-group">
+            <label>اسم المنشأة الموردة *</label>
+            <input type="text" id="q_supplier" required placeholder="اسم مؤسستك أو شركتك" />
+          </div>
+          <div class="form-group">
+            <label>السعر الإجمالي الصافي (ريال سعودي - قبل الضريبة) *</label>
+            <input type="number" id="q_price" required min="1" step="0.01" placeholder="مثال: 50000" />
+          </div>
+          <div class="form-group">
+            <label>مدة التوريد (بالأيام) *</label>
+            <input type="number" id="q_days" required min="1" value="3" />
+          </div>
+          <div class="form-group">
+            <label>رقم الطلب المرجعي وملاحظات العرض *</label>
+            <textarea id="q_notes" rows="2" required placeholder="مثال: العرض لطلب SQ-2026-1001 - شامل التوصيل للدمام"></textarea>
+          </div>
+          <button type="submit" id="quoteSubmitBtn" class="btn btn-primary" style="width:100%;">إرسال وحفظ عرض السعر</button>
+          <div id="quoteStatus" class="status-msg"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="footer-grid">
       <div>
@@ -513,7 +324,6 @@
         <h4>التواصل الرسمي</h4>
         <p>واتساب الأعمال: <a href="https://wa.me/966541829828" style="color:#6EE7B7;">0541829828</a></p>
         <p>البريد الإلكتروني: <a href="mailto:Hadi15156@gmail.com" style="color:#6EE7B7;">Hadi15156@gmail.com</a></p>
-        <p>أوقات الرد: الأحد إلى الخميس (9 ص – 9 م)</p>
       </div>
       <div class="legal-links">
         <h4>الثقة والسياسات</h4>
@@ -523,16 +333,12 @@
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 منصة صفقات للوساطة التجارية — جميع الحقوق محفوظة. المنصة وسيط تجاري ولا تستلم أموال البضائع أو تحتجزها.
+      © 2026 منصة صفقات للوساطة التجارية — جميع الحقوق محفوظة. المنصة وسيط تجاري ولا تستلم أموال البضائع.
     </div>
   </footer>
 
-  <!-- Floating WhatsApp -->
-  <a href="https://wa.me/966541829828?text=السلام%20عليكم،%20أود%20الاستفسار%20عن%20منصة%20صفقات" target="_blank" class="wa-float">
-    واتساب الأعمال
-  </a>
+  <a href="https://wa.me/966541829828?text=السلام%20عليكم،%20أود%20الاستفسار%20عن%20منصة%20صفقات" target="_blank" class="wa-float">واتساب الأعمال</a>
 
-  <!-- Legal Modal -->
   <div id="infoModal" class="modal-bg" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <h4 id="modalTitle"></h4>
@@ -542,101 +348,146 @@
   </div>
 
   <script>
-    // ضع هنا رابط تطبيق الويب (Web App URL) الخاص بك من Google Apps Script لحفظ البيانات مباشرة في Google Sheets
-    const APPS_SCRIPT_URL = ""; 
+    // إعدادات الاتصال بـ Supabase (آمن للاستخدام في المتصفح مع تفعيل RLS)
+    const SUPABASE_URL = "https://mvynqxzvymkspjftfqcy.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1AkSv0adGsb88B3TnT8aeg_eWIclL-b";
     const WHATSAPP_NUMBER = "966541829828";
 
-    function generateRef(prefix) {
-      const rand = Math.floor(10000 + Math.random() * 90000);
-      return `${prefix}-${rand}`;
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // دالة حماية النصوص من حقن السكربتات (XSS)
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function filterMarket(cat, btn) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.market-card').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
-      });
+    function showStatus(elId, message, isError = false) {
+      const el = document.getElementById(elId);
+      el.textContent = message;
+      el.className = 'status-msg ' + (isError ? 'status-error' : 'status-success');
+      el.style.display = 'block';
     }
 
-    async function sendToBackend(payload) {
-      if (!APPS_SCRIPT_URL) return false;
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
+    // 1. إرسال طلب شراء (فحص نتيجة الحفظ الفعلي في Supabase أولاً قبل فتح واتساب)
     document.getElementById('rfqForm').addEventListener('submit', async function(e) {
       e.preventDefault();
-      const ref = generateRef('SQ');
-      const data = {
-        type: 'buyer_rfq',
-        ref,
-        name: document.getElementById('b_name').value.trim(),
+      const btn = document.getElementById('rfqSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جارٍ الحفظ في قاعدة البيانات...';
+
+      const payload = {
+        company_name: document.getElementById('b_name').value.trim(),
         phone: document.getElementById('b_phone').value.trim(),
         city: document.getElementById('b_city').value,
         category: document.getElementById('b_cat').value,
-        details: document.getElementById('b_details').value.trim(),
-        created_at: new Date().toISOString()
+        details: document.getElementById('b_details').value.trim()
       };
 
-      const saved = await sendToBackend(data);
-      const status = document.getElementById('buyerStatus');
-      status.style.display = 'block';
-      status.className = 'status-msg status-success';
-      status.innerHTML = `تم تجهيز طلبك برقم مرجعي: <strong>${ref}</strong>${saved ? ' وحُفظ في النظام المركزي.' : '.'} جارٍ تحويلك لواتساب الأعمال لمتابعة الطلب...`;
+      try {
+        const { data, error } = await sb
+          .from('rfqs')
+          .insert([payload])
+          .select('ref_code')
+          .single();
 
-      const waMsg = `طلب تسعير جديد (${ref})%0Aالمنشأة: ${encodeURIComponent(data.name)}%0Aالجوال: ${encodeURIComponent(data.phone)}%0Aالمدينة: ${encodeURIComponent(data.city)}%0Aالتصنيف: ${encodeURIComponent(data.category)}%0Aالتفاصيل: ${encodeURIComponent(data.details)}`;
-      setTimeout(() => { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`, '_blank'); }, 900);
-      this.reset();
+        if (error || !data) {
+          showStatus('buyerStatus', 'تعذر حفظ الطلب في قاعدة البيانات: ' + (error?.message || 'تحقق من صلاحيات الجدول.'), true);
+          return;
+        }
+
+        const ref = data.ref_code || 'SQ-SAVED';
+        showStatus('buyerStatus', `تم حفظ طلبك بنجاح في قاعدة البيانات برقم مرجعي: ${ref}. جارٍ فتح واتساب للمتابعة...`, false);
+        const waMsg = encodeURIComponent(`طلب شراء جديد (${ref})\nالمنشأة: ${payload.company_name}\nالجوال: ${payload.phone}\nالمدينة: ${payload.city}\nالتصنيف: ${payload.category}\nالتفاصيل: ${payload.details}`);
+        setTimeout(() => { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`, '_blank'); }, 900);
+        this.reset();
+      } catch (err) {
+        showStatus('buyerStatus', 'حدث خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'حفظ طلب الشراء في النظام';
+      }
     });
 
+    // 2. تسجيل مورد جديد (تثبيت الحالة "قيد المراجعة" دائماً)
     document.getElementById('supForm').addEventListener('submit', async function(e) {
       e.preventDefault();
-      const ref = generateRef('SUP');
-      const data = {
-        type: 'supplier_register',
-        ref,
+      const btn = document.getElementById('supSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جارٍ الإرسال...';
+
+      const payload = {
         name: document.getElementById('s_name').value.trim(),
-        cr: document.getElementById('s_cr').value.trim(),
+        cr_number: document.getElementById('s_cr').value.trim(),
         phone: document.getElementById('s_phone').value.trim(),
         city: document.getElementById('s_city').value,
         products: document.getElementById('s_products').value.trim(),
-        status: 'قيد المراجعة',
-        created_at: new Date().toISOString()
+        status: 'قيد المراجعة'
       };
 
-      const saved = await sendToBackend(data);
-      const status = document.getElementById('supplierStatus');
-      status.style.display = 'block';
-      status.className = 'status-msg status-success';
-      status.innerHTML = `تم تسجيل طلب انضمامكم برقم: <strong>${ref}</strong> (الحالة: قيد المراجعة)${saved ? ' وحُفظ في النظام.' : '.'} جارٍ تحويلك لواتساب الأعمال...`;
-
-      const waMsg = `تسجيل مورد جديد (${ref})%0Aالمنشأة: ${encodeURIComponent(data.name)}%0Aالسجل التجاري: ${encodeURIComponent(data.cr)}%0Aالجوال: ${encodeURIComponent(data.phone)}%0Aالمدينة: ${encodeURIComponent(data.city)}%0Aالمنتجات: ${encodeURIComponent(data.products)}%0A*موافق على عمولة 3% عند التعميد (PO) فقط.*`;
-      setTimeout(() => { window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`, '_blank'); }, 900);
-      this.reset();
+      try {
+        const { error } = await sb.from('suppliers').insert([payload]);
+        if (error) {
+          showStatus('supplierStatus', 'تعذر تسجيل المورد: ' + error.message, true);
+          return;
+        }
+        showStatus('supplierStatus', 'تم حفظ طلب التسجيل بنجاح (الحالة: قيد المراجعة). سيتم التحقق من السجل التجاري من قبل الإدارة.', false);
+        this.reset();
+      } catch (err) {
+        showStatus('supplierStatus', 'حدث خطأ في الاتصال بقاعدة البيانات.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب التسجيل للمراجعة';
+      }
     });
 
+    // 3. إرسال عرض سعر من مورد (جدول quotes)
+    document.getElementById('quoteForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('quoteSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'جارٍ حفظ العرض...';
+
+      const payload = {
+        supplier_name: document.getElementById('q_supplier').value.trim(),
+        price: parseFloat(document.getElementById('q_price').value),
+        delivery_days: parseInt(document.getElementById('q_days').value, 10),
+        notes: document.getElementById('q_notes').value.trim()
+      };
+
+      try {
+        const { error } = await sb.from('quotes').insert([payload]);
+        if (error) {
+          showStatus('quoteStatus', 'تعذر حفظ عرض السعر: ' + error.message, true);
+          return;
+        }
+        showStatus('quoteStatus', 'تم حفظ عرض السعر بنجاح للمقارنة والترسية.', false);
+        this.reset();
+      } catch (err) {
+        showStatus('quoteStatus', 'حدث خطأ أثناء الاتصال بالخادم.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'إرسال وحفظ عرض السعر';
+      }
+    });
+
+    // نوافذ السياسات
     const legalContent = {
       privacy: {
         title: 'سياسة الخصوصية وحماية البيانات',
-        body: '<p>نلتزم بحماية بيانات المشترين والموردين وعدم بيعها أو نشر أرقام التواصل المباشرة للعامة.</p><p>تُستخدم البيانات المسجلة حصرياً لغرض مطابقة طلبات التسعير وإتمام التواصل التجاري المرتبط بالصفقة عبر مشغّل المنصة.</p>'
+        body: '<p>نلتزم بحماية بيانات المشترين والموردين وعدم نشر أرقام التواصل للعامة. تُستخدم البيانات حصرياً لمطابقة طلبات التسعير.</p>'
       },
       terms: {
         title: 'شروط الوساطة واتفاقية العمولة (3%)',
-        body: '<p><strong>1. المشتري:</strong> الخدمة مجانية بالكامل (0% رسوم أو عمولات).</p><p><strong>2. المورد:</strong> تُستحق عمولة المنصة بنسبة 3% من القيمة الصافية للطلب (قبل الضريبة) فقط عند الترسية وإصدار تعميد الشراء الرسمي (PO) أو توقيع عقد التوريد.</p><p><strong>3. الإلغاء:</strong> لا تُستحق أي عمولة (0 ريال) عند إلغاء الطلب أو عدم الاتفاق أو عدم اكتمال التوريد.</p><p><strong>4. المدفوعات:</strong> لا تستلم منصة «صفقات» أموال البضائع؛ يتم السداد والتسليم مباشرة بين المشتري والمورد.</p>'
+        body: '<p><strong>1. المشتري:</strong> الخدمة مجانية بالكامل (0%).</p><p><strong>2. المورد:</strong> تُستحق عمولة 3% من صافي الطلب فقط عند الترسية وإصدار تعميد الشراء الرسمي (PO).</p><p><strong>3. الإلغاء:</strong> 0 ريال عند إلغاء الطلب أو عدم التنفيذ.</p>'
       },
       verify: {
         title: 'آلية التحقق من الموردين',
-        body: '<p>جميع المنشآت الجديدة تُدرج بصفة <strong>«مورد مسجّل (قيد المراجعة)»</strong> ولا تُمنح صفة «مورد موثّق» إلا بعد التحقق الفعلي من السجل التجاري والبيانات النظامية قبل إتمام الترسية.</p>'
+        body: '<p>جميع المنشآت الجديدة تُدرج بحالة «قيد المراجعة» ولا تُمنح صفة «موثّق» إلا بعد التحقق اليدوي من الإدارة داخل قاعدة البيانات.</p>'
       }
     };
 
