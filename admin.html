@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة صفقات | لوحة التحكم الآمنة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --emerald: #0E9F6E;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+      --danger: #DC2626;
+      --warn: #D97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    /* Login */
+    #loginBox {
+      max-width: 400px; margin: 60px auto; background: var(--card);
+      padding: 26px; border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(11,31,58,0.08);
+    }
+    #loginBox h2 { color: var(--navy); margin-bottom: 6px; font-size: 1.4rem; }
+    #loginBox p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+
+    /* Header */
+    header {
+      background: var(--navy); color: #fff; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 800; }
+    .btn-logout {
+      background: rgba(255,255,255,0.14); color: #fff; border: none;
+      padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--border);
+      position: sticky; top: 50px; z-index: 40;
+    }
+    .tab-btn {
+      background: #F8FAFC; border: 1px solid var(--border); color: var(--text);
+      padding: 8px 4px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; flex-wrap: wrap; }
+    .card-title { font-weight: 800; color: var(--navy); font-size: 1rem; }
+    .badge { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #FEF3C7; color: #92400E; }
+    .badge-ok { background: #DCFCE7; color: #166534; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; line-height: 1.5; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 12px; font-size: 0.82rem;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-danger { background: #FEE2E2; color: var(--danger); }
+    .btn-wa { background: #25D366; color: #fff; text-decoration: none; }
+
+    input, select {
+      width: 100%; padding: 10px; border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 10px; font-size: 0.92rem;
+    }
+    label { font-size: 0.84rem; font-weight: 700; display: block; margin-bottom: 4px; color: var(--navy); }
+    .msg { font-size: 0.86rem; font-weight: 700; margin-top: 8px; }
+    .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div id="loginBox">
+    <h2>إدارة منصة «صفقات»</h2>
+    <p>سجّل دخولك بحساب المدير في Supabase (لا توجد رموز محفوظة في الكود).</p>
+    <form id="loginForm">
+      <label>البريد الإلكتروني</label>
+      <input type="email" id="l_email" required value="Hadi15156@gmail.com" />
+      <label>كلمة المرور</label>
+      <input type="password" id="l_pass" required placeholder="••••••••" />
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:11px;">دخول للوحة الإدارة</button>
+      <div id="loginMsg" class="msg" style="color:var(--danger);"></div>
+    </form>
+  </div>
+
+  <!-- Admin App -->
+  <div id="adminApp" style="display:none;">
+    <header>
+      <h1>لوحة إدارة صفقات</h1>
+      <button class="btn-logout" onclick="logout()">خروج</button>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('rfqs', this)">الطلبات</button>
+      <button class="tab-btn" onclick="openTab('suppliers', this)">الموردون</button>
+      <button class="tab-btn" onclick="openTab('quotes', this)">العروض</button>
+      <button class="tab-btn" onclick="openTab('commissions', this)">العمولات</button>
+    </div>
+
+    <div class="container">
+      <!-- Tab 1: RFQs -->
+      <div id="tab-rfqs" class="tab-panel active">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="color:var(--navy);">طلبات المشترين</strong>
+          <button class="btn btn-navy" onclick="loadAll()">تحديث ↻</button>
+        </div>
+        <div id="rfqsList"></div>
+      </div>
+
+      <!-- Tab 2: Suppliers -->
+      <div id="tab-suppliers" class="tab-panel">
+        <strong style="color:var(--navy); display:block; margin-bottom:10px;">مراجعة واعتماد الموردين</strong>
+        <div id="suppliersList"></div>
+      </div>
+
+      <!-- Tab 3: Quotes -->
+      <div id="tab-quotes" class="tab-panel">
+        <strong style="color:var(--navy); display:block; margin-bottom:10px;">مقارنة عروض الموردين</strong>
+        <div id="quotesList"></div>
+      </div>
+
+      <!-- Tab 4: Commissions -->
+      <div id="tab-commissions" class="tab-panel">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:10px;">تسجيل صفقة جديدة (عمولة 3% تُحسب تلقائياً)</div>
+          <form id="commForm">
+            <label>رقم الطلب المرجعي (مثال: SQ-2026-1001)</label>
+            <input type="text" id="c_ref" required />
+            <label>اسم المورد الفائز</label>
+            <input type="text" id="c_sup" required />
+            <label>قيمة الصفقة الصافية (ريال قبل الضريبة)</label>
+            <input type="number" id="c_amount" required min="1" step="0.01" />
+            <label>رقم تعميد الشراء (PO) إن وجد</label>
+            <input type="text" id="c_po" placeholder="اختياري" />
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:10px;">حفظ الصفقة والعمولة</button>
+            <div id="commMsg" class="msg"></div>
+          </form>
+        </div>
+        <strong style="color:var(--navy); display:block; margin:14px 0 8px;">سجل العمولات الفعلي</strong>
+        <div id="commList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://mvynqxzvymkspjftfqcy.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1AkSv0adGsb88B3TnT8aeg_eWIclL-b";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // حماية ضد XSS
+    function esc(v) {
+      if (v === null || v === undefined) return '';
+      return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    async function checkSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('adminApp').style.display = 'block';
+        loadAll();
+      } else {
+        document.getElementById('loginBox').style.display = 'block';
+        document.getElementById('adminApp').style.display = 'none';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('l_email').value.trim();
+      const password = document.getElementById('l_pass').value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        document.getElementById('loginMsg').textContent = 'فشل الدخول: ' + error.message;
+        return;
+      }
+      checkSession();
+    });
+
+    async function logout() {
+      await sb.auth.signOut();
+      checkSession();
+    }
+
+    function openTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    async function loadAll() {
+      loadRfqs();
+      loadSuppliers();
+      loadQuotes();
+      loadCommissions();
+    }
+
+    async function loadRfqs() {
+      const box = document.getElementById('rfqsList');
+      const { data, error } = await sb.from('rfqs').select('*').order('created_at', { ascending: false });
+      if (error) { box.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+      if (!data || !data.length) { box.innerHTML = '<div class="empty">لا توجد طلبات حالياً.</div>'; return; }
+
+      box.innerHTML = data.map(r => {
+        const waText = encodeURIComponent(`فرصة توريد من منصة صفقات\nالرقم المرجعي: ${r.ref_code || ''}\nالمدينة: ${r.city || ''}\nالتصنيف: ${r.category || ''}\nالمواصفات: ${r.details || ''}\n*أرسل عرض سعرك بدون بيانات المشتري.*`);
+        return `
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">${esc(r.company_name)}</span>
+              <span class="badge">${esc(r.ref_code || 'بدون رقم')}</span>
+            </div>
+            <div class="meta">
+              📍 ${esc(r.city)} | 📦 ${esc(r.category)}<br>
+              📞 ${esc(r.phone)}<br>
+              📝 ${esc(r.details)}
+            </div>
+            <div class="actions">
+              <a class="btn btn-wa" href="https://wa.me/?text=${waText}" target="_blank">توزيع لمورد عبر واتساب</a>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function loadSuppliers() {
+      const box = document.getElementById('suppliersList');
+      const { data, error } = await sb.from('suppliers').select('*').order('created_at', { ascending: false });
+      if (error) { box.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+      if (!data || !data.length) { box.innerHTML = '<div class="empty">لا يوجد موردون مسجلون.</div>'; return; }
+
+      box.innerHTML = data.map(s => `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">${esc(s.name)}</span>
+            <span class="badge ${s.status === 'موثّق' ? 'badge-ok' : ''}">${esc(s.status || 'قيد المراجعة')}</span>
+          </div>
+          <div class="meta">
+            سجل تجاري: ${esc(s.cr_number)} | 📍 ${esc(s.city)}<br>
+            📞 ${esc(s.phone)} | 🏷 ${esc(s.products)}
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="setSupplierStatus('${esc(s.id)}', 'موثّق')">اعتماد كمورد موثّق ✓</button>
+            <button class="btn btn-danger" onclick="setSupplierStatus('${esc(s.id)}', 'مرفوض')">رفض</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function setSupplierStatus(id, status) {
+      const { error } = await sb.from('suppliers').update({ status }).eq('id', id);
+      if (error) { alert('تعذر التحديث: ' + error.message); return; }
+      loadSuppliers();
+    }
+
+    async function loadQuotes() {
+      const box = document.getElementById('quotesList');
+      const { data, error } = await sb.from('quotes').select('*').order('price', { ascending: true });
+      if (error) { box.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+      if (!data || !data.length) { box.innerHTML = '<div class="empty">لا توجد عروض أسعار حالياً.</div>'; return; }
+
+      box.innerHTML = data.map(q => `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">${esc(q.supplier_name)}</span>
+            <span class="badge ${q.is_selected ? 'badge-ok' : ''}">${q.is_selected ? 'عرض فائز ✓' : 'مقارنة'}</span>
+          </div>
+          <div class="meta">
+            💰 السعر الصافي: <strong>${esc(q.price)} ريال</strong> | ⏱ التوريد: ${esc(q.delivery_days)} أيام<br>
+            📝 ${esc(q.notes)}
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="selectQuote('${esc(q.id)}')">اعتماد العرض الفائز</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function selectQuote(id) {
+      const { error } = await sb.from('quotes').update({ is_selected: true }).eq('id', id);
+      if (error) { alert('تعذر الاعتماد: ' + error.message); return; }
+      loadQuotes();
+    }
+
+    document.getElementById('commForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        rfq_ref: document.getElementById('c_ref').value.trim(),
+        supplier_name: document.getElementById('c_sup').value.trim(),
+        deal_amount: parseFloat(document.getElementById('c_amount').value),
+        po_number: document.getElementById('c_po').value.trim() || null,
+        status: document.getElementById('c_po').value.trim() ? 'مستحقة (تم التعميد)' : 'معلقة لحين إصدار PO'
+      };
+      const { error } = await sb.from('commissions').insert([payload]);
+      const msg = document.getElementById('commMsg');
+      if (error) {
+        msg.style.color = 'var(--danger)';
+        msg.textContent = 'خطأ: ' + error.message;
+        return;
+      }
+      msg.style.color = 'var(--emerald)';
+      msg.textContent = 'تم تسجيل الصفقة وحساب العمولة 3% بنجاح.';
+      e.target.reset();
+      loadCommissions();
+    });
+
+    async function loadCommissions() {
+      const box = document.getElementById('commList');
+      const { data, error } = await sb.from('commissions').select('*').order('created_at', { ascending: false });
+      if (error) { box.innerHTML = `<div class="empty">${esc(error.message)}</div>`; return; }
+      if (!data || !data.length) { box.innerHTML = '<div class="empty">لا توجد صفقات مسجلة بعد.</div>'; return; }
+
+      box.innerHTML = data.map(c => `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">${esc(c.rfq_ref)} — ${esc(c.supplier_name)}</span>
+            <span class="badge ${c.status.includes('مستحقة') ? 'badge-ok' : ''}">${esc(c.status)}</span>
+          </div>
+          <div class="meta">
+            قيمة الصفقة: ${esc(c.deal_amount)} ريال | <strong>العمولة (3%): ${esc(c.commission_amount)} ريال</strong><br>
+            تعميد (PO): ${esc(c.po_number || 'لم يُصدر بعد')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
