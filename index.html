@@ -7,250 +7,360 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-2: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --danger: #ef4444;
-      --warn: #f59e0b;
+      --navy: #0B1F33;
+      --navy-light: #13314f;
+      --emerald: #00A878;
+      --emerald-dark: #008c63;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --text: #1c2833;
+      --muted: #5d6d7e;
+      --border: #dfe6ec;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
     header {
-      background: #0f172a; border-bottom: 1px solid var(--border);
-      padding: 14px 18px; position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
     }
-    .brand { font-size: 1.25rem; font-weight: 800; color: var(--primary); letter-spacing: .3px; }
-    .brand small { color: var(--muted); font-size: .78rem; font-weight: 500; display: block; }
-    nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.25rem;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: #b7c9d9;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
     nav button {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: .88rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #e6eef5;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
     }
-    nav button.active, nav button:hover { background: var(--primary); color: #052e16; border-color: var(--primary); font-weight: 700; }
-    .container { max-width: 980px; margin: 0 auto; padding: 18px; }
+    nav button:hover, nav button.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
     .section { display: none; }
     .section.active { display: block; }
+
+    /* Hero */
     .hero {
-      background: linear-gradient(135deg, #064e3b 0%, #0f172a 70%);
-      border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 26px rgba(11,31,51,0.16);
     }
-    .hero h1 { margin: 0 0 8px; font-size: 1.65rem; }
-    .hero p { margin: 0 0 16px; color: #cbd5e1; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 14px;
+    .hero h1 {
+      font-size: 1.75rem;
+      margin-bottom: 12px;
+      line-height: 1.4;
     }
-    .card h2, .card h3 { margin-top: 0; }
-    label { display: block; font-size: .88rem; color: #cbd5e1; margin: 10px 0 4px; }
-    input, select, textarea {
-      width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--text); font-size: .95rem; outline: none;
+    .hero p {
+      color: #dce6ef;
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+      max-width: 760px;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      background: var(--primary); color: #052e16; border: none; padding: 11px 18px;
-      border-radius: 10px; font-weight: 800; font-size: .95rem; cursor: pointer; margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
     }
-    .btn:hover { background: var(--primary-dark); color: #fff; }
-    .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 12px; font-size: .84rem; margin-top: 6px; }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-secondary { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-secondary:hover { background: rgba(255,255,255,0.22); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-danger { background: #c0392b; color: #fff; }
+
+    /* Cards & Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-weight: 700; font-size: 0.9rem; color: var(--navy); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #eefaf5;
+      border: 1px solid #b8e8d7;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+    .checkbox-row input { width: auto; margin-top: 4px; }
+
+    /* Alerts */
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    .alert-info { background: #eef6ff; border: 1px solid #bfd9f8; color: #164b80; }
+    .alert-success { background: #eafaf1; border: 1px solid #a9dfbf; color: #196f3d; }
+    .alert-error { background: #fdedec; border: 1px solid #f5b7b1; color: #922b21; }
+
+    /* Badges & Items */
     .badge {
-      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .78rem; font-weight: 700;
-      background: #064e3b; color: #6ee7b7; border: 1px solid #047857;
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e8f6f0;
+      color: var(--emerald-dark);
     }
-    .badge-warn { background: #451a03; color: #fcd34d; border-color: #92400e; }
-    .muted { color: var(--muted); font-size: .88rem; }
-    .notice {
-      padding: 12px 14px; border-radius: 10px; margin: 10px 0; font-size: .9rem;
-      background: #0f172a; border: 1px solid var(--border);
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fafcfd;
     }
-    .notice.ok { border-color: var(--primary); color: #a7f3d0; }
-    .notice.err { border-color: var(--danger); color: #fecaca; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .88rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; }
-    th { color: var(--muted); font-weight: 700; }
-    .table-wrap { overflow-x: auto; }
-    .auth-bar { font-size: .85rem; color: #cbd5e1; display: flex; align-items: center; gap: 8px; }
-    footer { text-align: center; color: var(--muted); font-size: .82rem; padding: 24px 12px; border-top: 1px solid var(--border); margin-top: 28px; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #d6e2ec;
+      padding: 28px 16px;
+      margin-top: 40px;
+      border-top: 4px solid var(--emerald);
+    }
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .footer-inner h4 {
+      color: #fff;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    .footer-inner a {
+      color: #6ee7b7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-inner a:hover { text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #a9bccd;
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: #25D366;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      z-index: 999;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    صفقات (Safqaat)
-    <small>وساطة تجارية B2B — المنطقة الشرقية</small>
-  </div>
-  <nav>
-    <button class="active" data-tab="home">الرئيسية</button>
-    <button data-tab="rfq">طلب شراء (RFQ)</button>
-    <button data-tab="suppliers">الموردون</button>
-    <button data-tab="account">حسابي / الإدارة</button>
-  </nav>
-</header>
-
-<div class="container">
-  <div id="globalNotice"></div>
-
-  <!-- 1. الرئيسية -->
-  <section id="tab-home" class="section active">
-    <div class="hero">
-      <h1>منصة صفقات لتوريدات البناء والمعدات والمستلزمات الصناعية</h1>
-      <p>نربط المشترين بالموردين الموثّقين في الدمام والخبر والجبيل والأحساء، عبر دورة صفقة موثّقة وعمولة وساطة ثابتة <strong>3%</strong> تُستحق عند تعميد أمر الشراء (PO).</p>
-      <button class="btn" onclick="switchTab('rfq')">إنشاء طلب شراء جديد</button>
-      <button class="btn btn-secondary" onclick="switchTab('suppliers')">استعراض الموردين الموثّقين</button>
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" onclick="showTab('home'); return false;">
+        <!-- شعار صفقات المدمج SVG -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="شعار صفقات">
+          <path d="M22 68 C22 44, 52 44, 60 60 C68 76, 98 76, 98 52" fill="none" stroke="#0B1F33" stroke-width="11" stroke-linecap="round"/>
+          <path d="M28 84 L54 58 L68 70 L94 36" fill="none" stroke="#00A878" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+          <polygon points="82,34 100,28 96,46" fill="#00A878"/>
+        </svg>
+        <div class="brand-text">
+          <strong>صفقات (Safqaat)</strong>
+          <span>وساطة تجارية B2B — المنطقة الشرقية</span>
+        </div>
+      </a>
+      <nav>
+        <button class="active" data-tab="home" onclick="showTab('home')">الرئيسية</button>
+        <button data-tab="rfq" onclick="showTab('rfq')">طلب شراء (RFQ)</button>
+        <button data-tab="suppliers" onclick="showTab('suppliers')">الموردون</button>
+        <button data-tab="account" onclick="showTab('account')">حسابي / الإدارة</button>
+      </nav>
     </div>
+  </header>
 
-    <div class="grid">
-      <div class="card">
-        <h3>1) طلب شراء موثّق</h3>
-        <p class="muted">يُسجَّل طلبك في قاعدة بيانات مركزية برقم مرجعي فريد (SQ-) غير قابل للتكرار.</p>
-      </div>
-      <div class="card">
-        <h3>2) مطابقة وعروض أسعار</h3>
-        <p class="muted">تصل العروض مرتبطة بالطلب والمواصفات ومدة التوريد وصلاحية السعر.</p>
-      </div>
-      <div class="card">
-        <h3>3) حماية العمولة والأدلة</h3>
-        <p class="muted">سجل تدقيق زمني يوثق الموافقة وأمر الشراء (PO) والعمولة المتفق عليها (3% صافي).</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. طلب شراء (RFQ) -->
-  <section id="tab-rfq" class="section">
-    <div class="card">
-      <h2>إنشاء طلب شراء جديد (RFQ)</h2>
-      <p class="muted">يُحفظ الطلب في قاعدة البيانات المركزية، ثم يمكنك إرساله أيضاً كإشعار فوري عبر واتساب.</p>
-      <div id="rfqAuthWarn" class="notice err" style="display:none;">
-        يجب <strong>تسجيل الدخول</strong> من تبويب <strong>«حسابي / الإدارة»</strong> قبل إرسال طلب شراء جديد لحفظه باسمك في قاعدة البيانات.
-      </div>
-      <form id="rfqForm">
-        <div class="grid">
-          <div>
-            <label>التصنيف</label>
-            <select id="rfqCategory" required>
-              <option value="مواد بناء">مواد بناء</option>
-              <option value="معدات ثقيلة">معدات ثقيلة</option>
-              <option value="مستلزمات صناعية">مستلزمات صناعية</option>
-              <option value="كهرباء وإنارة">كهرباء وإنارة</option>
-              <option value="سباكة ومواسير">سباكة ومواسير</option>
-              <option value="أمن وسلامة">أمن وسلامة</option>
-            </select>
-          </div>
-          <div>
-            <label>مدينة التسليم</label>
-            <select id="rfqCity" required>
-              <option value="الدمام">الدمام</option>
-              <option value="الخبر">الخبر</option>
-              <option value="الجبيل">الجبيل</option>
-              <option value="الظهران">الظهران</option>
-              <option value="الأحساء">الأحساء</option>
-              <option value="القطيف">القطيف</option>
-            </select>
-          </div>
-        </div>
-        <div class="grid">
-          <div>
-            <label>الكمية / الوحدة</label>
-            <input id="rfqQty" type="text" placeholder="مثال: 50 طن / 200 حبة" required />
-          </div>
-          <div>
-            <label>التاريخ المطلوب للتوريد</label>
-            <input id="rfqDate" type="date" />
-          </div>
-        </div>
-        <label>المواصفات الفنية والتفاصيل</label>
-        <textarea id="rfqSpecs" rows="4" placeholder="اكتب المواصفات المطلوبة، العلامة التجارية المفضلة، وشروط التسليم..." required></textarea>
-        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;">
-          <input id="rfqAgree" type="checkbox" style="width:auto;" required />
-          <span>أوافق على شروط الوساطة وعمولة صفقات (3% من صافي قيمة أمر الشراء عند التعميد).</span>
-        </label>
-        <button class="btn" type="submit">حفظ الطلب وإرسال إشعار واتساب</button>
-      </form>
-      <div id="rfqResult"></div>
-    </div>
-  </section>
-
-  <!-- 3. الموردون الموثّقون -->
-  <section id="tab-suppliers" class="section">
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <h2 style="margin:0;">دليل الموردين الموثّقين</h2>
-        <button class="btn btn-secondary btn-sm" onclick="loadSuppliers()">تحديث القائمة</button>
-      </div>
-      <div id="suppliersList" style="margin-top:14px;">
-        <p class="muted">جاري تحميل الموردين من قاعدة البيانات...</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. حسابي / الإدارة -->
-  <section id="tab-account" class="section">
-    <!-- شاشة تسجيل الدخول -->
-    <div id="authBox" class="card">
-      <h2>تسجيل الدخول أو إنشاء حساب</h2>
-      <p class="muted">دخول آمن عبر خادم Supabase بدون أي كلمات مرور مخزّنة في الواجهة.</p>
-      <form id="loginForm">
-        <label>البريد الإلكتروني</label>
-        <input id="authEmail" type="email" placeholder="example@company.com" required />
-        <label>كلمة المرور</label>
-        <input id="authPassword" type="password" placeholder="••••••••" required />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn" type="submit">تسجيل الدخول</button>
-          <button class="btn btn-secondary" type="button" id="signupBtn">إنشاء حساب مشتري جديد</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- لوحة المستخدم / الإدارة بعد الدخول -->
-    <div id="dashboardBox" style="display:none;">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-          <div>
-            <h2 style="margin:0;" id="dashTitle">لوحة الحساب</h2>
-            <p class="muted" id="dashMeta" style="margin:4px 0 0;"></p>
-          </div>
-          <button class="btn btn-danger btn-sm" id="logoutBtn">تسجيل الخروج</button>
+  <main>
+    <!-- 1. الرئيسية -->
+    <section id="tab-home" class="section active">
+      <div class="hero">
+        <h1>منصة صفقات لتوريدات البناء والمعدات والمستلزمات الصناعية</h1>
+        <p>
+          نربط المشترين بالموردين الموثّقين في الدمام والخبر والجبيل والأحساء، عبر دورة صفقة موثّقة وعمولة وساطة ثابتة <strong>3%</strong> تُستحق عند تعميد أمر الشراء (PO).
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showTab('rfq')">إنشاء طلب شراء جديد</button>
+          <button class="btn btn-secondary" onclick="showTab('suppliers')">استعراض الموردين الموثّقين</button>
         </div>
       </div>
 
-      <!-- طلبات الشراء -->
-      <div class="card">
-        <h3>طلبات الشراء (RFQs)</h3>
-        <div class="table-wrap" id="rfqsTable">
-          <p class="muted">جاري التحميل...</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1) طلب شراء موثّق</h3>
+          <p class="muted">يُسجَّل طلبك في قاعدة بيانات مركزية برقم مرجعي فريد (SQ-) غير قابل للتكرار.</p>
+        </div>
+        <div class="card">
+          <h3>2) مطابقة وعروض أسعار</h3>
+          <p class="muted">تصل العروض مرتبطة بالطلب والمواصفات ومدة التوريد وصلاحية السعر.</p>
+        </div>
+        <div class="card">
+          <h3>3) حماية العمولة والأدلة</h3>
+          <p class="muted">سجل تدقيق زمني يوثق الموافقة وأمر الشراء (PO) والعمولة المتفق عليها (3% صافي).</p>
         </div>
       </div>
+    </section>
 
-      <!-- الصفقات والعمولات -->
+    <!-- 2. طلب شراء -->
+    <section id="tab-rfq" class="section">
       <div class="card">
-        <h3>الصفقات والعمولات (3%)</h3>
-        <div class="table-wrap" id="dealsTable">
-          <p class="muted">جاري التحميل...</p>
+        <h2>إنشاء طلب شراء جديد (RFQ)</h2>
+        <p class="muted">يُحفظ الطلب في قاعدة البيانات المركزية، ثم يمكنك إرساله أيضاً كإشعار فوري عبر واتساب.</p>
+        <div id="rfq-auth-note" class="alert alert-info">
+          يجب <strong>تسجيل الدخول</strong> من تبويب <strong>«حسابي / الإدارة»</strong> قبل إرسال طلب شراء جديد لحفظه باسمك في قاعدة البيانات.
         </div>
-      </div>
 
-      <!-- أدوات الإدارة (تظهر فقط للأدمن) -->
-      <div id="adminPanel" class="card" style="display:none;border-color:var(--primary);">
-        <h3>إضافة مورد موثّق جديد (خاص بالإدارة)</h3>
-        <form id="addSupplierForm">
-          <div class="grid">
-            <div>
-              <label>اسم المورد / الشركة</label>
-              <input id="supName" type="text" required />
-            </div>
-            <div>
+        <form id="rfq-form">
+          <div class="form-grid">
+            <div class="field">
               <label>التصنيف</label>
-              <select id="supCat">
+              <select id="rfq-category" required>
                 <option value="مواد بناء">مواد بناء</option>
                 <option value="معدات ثقيلة">معدات ثقيلة</option>
                 <option value="مستلزمات صناعية">مستلزمات صناعية</option>
@@ -259,263 +369,325 @@
                 <option value="أمن وسلامة">أمن وسلامة</option>
               </select>
             </div>
-            <div>
-              <label>المدينة</label>
-              <input id="supCity" type="text" value="الدمام" required />
+            <div class="field">
+              <label>مدينة التسليم</label>
+              <select id="rfq-city" required>
+                <option value="الدمام">الدمام</option>
+                <option value="الخبر">الخبر</option>
+                <option value="الجبيل">الجبيل</option>
+                <option value="الظهران">الظهران</option>
+                <option value="الأحساء">الأحساء</option>
+                <option value="القطيف">القطيف</option>
+              </select>
             </div>
-            <div>
-              <label>نطاق التوريد</label>
-              <input id="supScope" type="text" value="المنطقة الشرقية" required />
+            <div class="field">
+              <label>الكمية / الوحدة</label>
+              <input id="rfq-qty" type="text" placeholder="مثال: 500 كيس / 2 رافعة" required />
+            </div>
+            <div class="field">
+              <label>التاريخ المطلوب للتوريد</label>
+              <input id="rfq-date" type="date" required />
             </div>
           </div>
-          <label>الحد الأدنى للطلب (MOQ)</label>
-          <input id="supMoq" type="text" placeholder="مثال: 10,000 ر.س" />
-          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;">
-            <input id="supVerified" type="checkbox" style="width:auto;" checked />
-            <span>اعتماد كمورد موثّق يظهر للعامة</span>
+
+          <div class="field">
+            <label>المواصفات الفنية والتفاصيل</label>
+            <textarea id="rfq-details" placeholder="اكتب المواصفات، الماركة المطلوبة، شروط الدفع والتسليم..." required></textarea>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="rfq-consent" required />
+            <span>أوافق على شروط الوساطة وعمولة صفقات (3% من صافي قيمة أمر الشراء عند التعميد).</span>
           </label>
-          <button class="btn" type="submit">حفظ المورد في قاعدة البيانات</button>
+
+          <button type="submit" class="btn btn-primary">حفظ الطلب وإرسال إشعار واتساب</button>
         </form>
+        <div id="rfq-status"></div>
+      </div>
+    </section>
+
+    <!-- 3. الموردون -->
+    <section id="tab-suppliers" class="section">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2>دليل الموردين الموثّقين</h2>
+          <button class="btn btn-navy" onclick="loadSuppliers()">تحديث القائمة</button>
+        </div>
+        <div id="suppliers-list" style="margin-top:16px;">
+          <p class="muted">جاري تحميل الموردين من قاعدة البيانات...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. حسابي / الإدارة -->
+    <section id="tab-account" class="section">
+      <div id="auth-card" class="card">
+        <h2>تسجيل الدخول أو إنشاء حساب</h2>
+        <p class="muted">دخول آمن عبر خادم Supabase بدون أي كلمات مرور مخزّنة في الواجهة.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label>البريد الإلكتروني</label>
+            <input id="auth-email" type="email" placeholder="example@company.com" />
+          </div>
+          <div class="field">
+            <label>كلمة المرور</label>
+            <input id="auth-password" type="password" placeholder="••••••••" />
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-primary" onclick="handleLogin()">تسجيل الدخول</button>
+          <button class="btn btn-navy" onclick="handleSignup()">إنشاء حساب مشتري جديد</button>
+        </div>
+        <div id="auth-status"></div>
+      </div>
+
+      <div id="dashboard-card" class="card" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <div>
+            <h2>لوحة الحساب</h2>
+            <p class="muted" id="user-email-display"></p>
+          </div>
+          <button class="btn btn-danger" onclick="handleLogout()">تسجيل الخروج</button>
+        </div>
+
+        <div class="card">
+          <h3>طلبات الشراء (RFQs)</h3>
+          <div id="my-rfqs-list"><p class="muted">جاري التحميل...</p></div>
+        </div>
+
+        <div class="card">
+          <h3>الصفقات والعمولات (3%)</h3>
+          <div id="my-deals-list"><p class="muted">جاري التحميل...</p></div>
+        </div>
+
+        <div class="card" id="admin-supplier-box">
+          <h3>إضافة مورد موثّق جديد (خاص بالإدارة)</h3>
+          <form id="supplier-form">
+            <div class="form-grid">
+              <div class="field">
+                <label>اسم المورد / الشركة</label>
+                <input id="sup-name" type="text" required />
+              </div>
+              <div class="field">
+                <label>التصنيف</label>
+                <select id="sup-category">
+                  <option value="مواد بناء">مواد بناء</option>
+                  <option value="معدات ثقيلة">معدات ثقيلة</option>
+                  <option value="مستلزمات صناعية">مستلزمات صناعية</option>
+                  <option value="كهرباء وإنارة">كهرباء وإنارة</option>
+                  <option value="سباكة ومواسير">سباكة ومواسير</option>
+                  <option value="أمن وسلامة">أمن وسلامة</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>المدينة</label>
+                <input id="sup-city" type="text" value="الدمام" required />
+              </div>
+              <div class="field">
+                <label>نطاق التوريد</label>
+                <input id="sup-scope" type="text" placeholder="مثال: المنطقة الشرقية" />
+              </div>
+              <div class="field">
+                <label>الحد الأدنى للطلب (MOQ)</label>
+                <input id="sup-moq" type="text" placeholder="مثال: 5000 ريال" />
+              </div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="sup-verified" checked />
+              <span>اعتماد كمورد موثّق يظهر للعامة</span>
+            </label>
+            <button type="submit" class="btn btn-primary">حفظ المورد في قاعدة البيانات</button>
+          </form>
+          <div id="sup-status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>منصة صفقات (Safqaat)</h4>
+        <p class="muted" style="color:#c6d4e1;">
+          الوساطة التجارية B2B لمواد البناء والمعدات والمستلزمات الصناعية في المنطقة الشرقية.
+        </p>
+      </div>
+      <div>
+        <h4>بيانات التوثيق</h4>
+        <p>رقم وثيقة العمل الحر: <strong>FL-317277347</strong></p>
+        <p>عمولة ثابتة: <strong>3%</strong> عند تعميد أمر الشراء (PO)</p>
+      </div>
+      <div>
+        <h4>التواصل المباشر</h4>
+        <p>واتساب: <a href="https://wa.me/966541829828" target="_blank" rel="noopener">0541829828</a></p>
+        <p>البريد الإلكتروني: <a href="mailto:Hadi15156@gmail.com">Hadi15156@gmail.com</a></p>
       </div>
     </div>
-  </section>
-</div>
+    <div class="footer-bottom">
+      © 2026 منصة صفقات (Safqaat) — جميع الحقوق محفوظة
+    </div>
+  </footer>
 
-<footer>
-  منصة صفقات (Safqaat) — الوساطة التجارية B2B في المنطقة الشرقية | عمولة ثابتة 3% عند تعميد أمر الشراء
-</footer>
+  <!-- زر واتساب عائم -->
+  <a class="wa-float" href="https://wa.me/966541829828?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%86%D8%B5%D8%A9%20%D8%B5%D9%81%D9%82%D8%A7%D8%AA" target="_blank" rel="noopener">
+    تواصل واتساب
+  </a>
 
-<script>
-  const SUPABASE_URL = "https://mvynqxzvymkspjftfqcy.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1AkSv0adGsb88B3TnT8aeg_eWIclL-b";
-  const WHATSAPP_NUMBER = "966541829828";
-  const COMMISSION_RATE = 0.03;
+  <script>
+    const SUPABASE_URL = "https://mvynqxzvymkspjftfqcy.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1AkSv0adGsb88B3TnT8aeg_eWIclL-b";
+    const WHATSAPP_NUMBER = "966541829828";
 
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-  let currentUser = null;
-  let currentProfile = null;
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-  function showNotice(msg, type = "ok") {
-    const el = document.getElementById("globalNotice");
-    el.innerHTML = `<div class="notice ${type}">${msg}</div>`;
-    setTimeout(() => { el.innerHTML = ""; }, 6000);
-  }
+    let currentUser = null;
 
-  function switchTab(name) {
-    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-    document.getElementById("tab-" + name).classList.add("active");
-    document.querySelector(`nav button[data-tab="${name}"]`).classList.add("active");
-    if (name === "suppliers") loadSuppliers();
-    if (name === "rfq") checkRfqAuth();
-    if (name === "account") refreshSession();
-  }
-
-  document.querySelectorAll("nav button").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-
-  function checkRfqAuth() {
-    document.getElementById("rfqAuthWarn").style.display = currentUser ? "none" : "block";
-  }
-
-  async function refreshSession() {
-    const { data: { user } } = await sb.auth.getUser();
-    currentUser = user;
-    if (!user) {
-      currentProfile = null;
-      document.getElementById("authBox").style.display = "block";
-      document.getElementById("dashboardBox").style.display = "none";
-      checkRfqAuth();
-      return;
+    function showTab(tabId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.querySelector(`nav button[data-tab="${tabId}"]`).classList.add('active');
+      if (tabId === 'suppliers') loadSuppliers();
     }
-    const { data: profile } = await sb
-      .from("profiles")
-      .select("role, full_name, company_name, city")
-      .eq("id", user.id)
-      .maybeSingle();
 
-    currentProfile = profile || { role: "buyer", full_name: user.email, company_name: "" };
-    document.getElementById("authBox").style.display = "none";
-    document.getElementById("dashboardBox").style.display = "block";
-    document.getElementById("dashTitle").textContent = currentProfile.role === "admin" ? "مركز الإدارة (Admin)" : "لوحة حسابي";
-    document.getElementById("dashMeta").textContent = `${currentProfile.full_name || user.email} — الدور: ${currentProfile.role} (${user.email})`;
-    document.getElementById("adminPanel").style.display = currentProfile.role === "admin" ? "block" : "none";
-    checkRfqAuth();
-    loadRfqs();
-    loadDeals();
-  }
-
-  // تسجيل الدخول
-  document.getElementById("loginForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) return showNotice("فشل الدخول: " + error.message, "err");
-    showNotice("تم تسجيل الدخول بنجاح.");
-    await refreshSession();
-  });
-
-  // إنشاء حساب مشتري جديد
-  document.getElementById("signupBtn").addEventListener("click", async () => {
-    const email = document.getElementById("authEmail").value.trim();
-    const password = document.getElementById("authPassword").value;
-    if (!email || password.length < 6) {
-      return showNotice("أدخل بريداً إلكترونياً وكلمة مرور لا تقل عن 6 أحرف.", "err");
+    async function checkSession() {
+      const { data } = await sb.auth.getSession();
+      currentUser = data?.session?.user || null;
+      updateAuthUI();
     }
-    const { data, error } = await sb.auth.signUp({ email, password });
-    if (error) return showNotice("تعذر إنشاء الحساب: " + error.message, "err");
-    if (data.user) {
-      await sb.from("profiles").insert([{
-        id: data.user.id,
-        role: "buyer",
-        full_name: email.split("@")[0],
-        city: "الدمام"
-      }]);
+
+    function updateAuthUI() {
+      const authCard = document.getElementById('auth-card');
+      const dashCard = document.getElementById('dashboard-card');
+      const rfqNote = document.getElementById('rfq-auth-note');
+      if (currentUser) {
+        authCard.style.display = 'none';
+        dashCard.style.display = 'block';
+        rfqNote.style.display = 'none';
+        document.getElementById('user-email-display').textContent = 'مسجّل الدخول: ' + currentUser.email;
+        loadMyData();
+      } else {
+        authCard.style.display = 'block';
+        dashCard.style.display = 'none';
+        rfqNote.style.display = 'block';
+      }
     }
-    showNotice("تم إنشاء الحساب. إن كان تأكيد البريد مفعلاً، تحقّق من بريدك ثم سجّل الدخول.");
-  });
 
-  // تسجيل الخروج
-  document.getElementById("logoutBtn").addEventListener("click", async () => {
-    await sb.auth.signOut();
-    showNotice("تم تسجيل الخروج.");
-    refreshSession();
-  });
-
-  // إرسال طلب شراء جديد (RFQ)
-  document.getElementById("rfqForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!currentUser) {
-      showNotice("يرجى تسجيل الدخول أولاً لإرسال طلب الشراء.", "err");
-      switchTab("account");
-      return;
+    async function handleLogin() {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const status = document.getElementById('auth-status');
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        status.innerHTML = `<div class="alert alert-error">${error.message}</div>`;
+      } else {
+        currentUser = data.user;
+        updateAuthUI();
+      }
     }
-    const payload = {
-      buyer_id: currentUser.id,
-      category: document.getElementById("rfqCategory").value,
-      city: document.getElementById("rfqCity").value,
-      qty_note: document.getElementById("rfqQty").value.trim(),
-      specs: document.getElementById("rfqSpecs").value.trim(),
-      target_date: document.getElementById("rfqDate").value || null,
-      status: "open"
-    };
-    const { data, error } = await sb.from("rfqs").insert([payload]).select().single();
-    if (error) return showNotice("تعذر حفظ الطلب: " + error.message, "err");
 
-    const ref = data.ref_code;
-    const msg = [
-      `طلب شراء جديد - منصة صفقات (${ref})`,
-      `المدينة: ${payload.city} | التصنيف: ${payload.category}`,
-      `الكمية: ${payload.qty_note}${payload.target_date ? " | الموعد: " + payload.target_date : ""}`,
-      `المواصفات: ${payload.specs}`,
-      `الإقرار: موافق على عمولة 3% عند تعميد أمر الشراء.`
-    ].join("\n");
-
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    document.getElementById("rfqResult").innerHTML = `
-      <div class="notice ok">
-        تم حفظ الطلب بنجاح في قاعدة البيانات برقم مرجعي: <strong>${ref}</strong><br/>
-        <a class="btn btn-sm" href="${waUrl}" target="_blank" rel="noopener">إرسال إشعار الطلب عبر واتساب</a>
-      </div>
-    `;
-    e.target.reset();
-    if (currentUser) loadRfqs();
-  });
-
-  // تحميل الموردين الموثّقين
-  async function loadSuppliers() {
-    const box = document.getElementById("suppliersList");
-    const { data, error } = await sb
-      .from("suppliers")
-      .select("*, products(*)")
-      .order("created_at", { ascending: false });
-    if (error) {
-      box.innerHTML = `<div class="notice err">تعذر تحميل الموردين: ${error.message}</div>`;
-      return;
+    async function handleSignup() {
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const status = document.getElementById('auth-status');
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) {
+        status.innerHTML = `<div class="alert alert-error">${error.message}</div>`;
+      } else {
+        status.innerHTML = `<div class="alert alert-success">تم إنشاء الحساب بنجاح، يمكنك الآن تسجيل الدخول.</div>`;
+      }
     }
-    if (!data || data.length === 0) {
-      box.innerHTML = `<p class="muted">لا يوجد موردون موثّقون مضافون حالياً. يمكن للإدارة إضافتهم من تبويب «حسابي / الإدارة».</p>`;
-      return;
+
+    async function handleLogout() {
+      await sb.auth.signOut();
+      currentUser = null;
+      updateAuthUI();
     }
-    box.innerHTML = `<div class="grid">` + data.map(s => `
-      <div class="card" style="margin:0;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong>${s.name}</strong>
-          <span class="badge ${s.is_verified ? "" : "badge-warn"}">${s.is_verified ? "موثّق" : "قيد المراجعة"}</span>
+
+    document.getElementById('rfq-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('rfq-status');
+      const category = document.getElementById('rfq-category').value;
+      const city = document.getElementById('rfq-city').value;
+      const qty = document.getElementById('rfq-qty').value.trim();
+      const dueDate = document.getElementById('rfq-date').value;
+      const details = document.getElementById('rfq-details').value.trim();
+
+      const refCode = 'SQ-' + Date.now().toString().slice(-6);
+
+      if (currentUser) {
+        await sb.from('rfqs').insert([{
+          ref_code: refCode,
+          user_id: currentUser.id,
+          category, city, qty, due_date: dueDate, details
+        }]);
+      }
+
+      const msg = encodeURIComponent(
+        `طلب شراء جديد عبر منصة صفقات (${refCode})\n` +
+        `التصنيف: ${category}\n` +
+        `المدينة: ${city}\n` +
+        `الكمية: ${qty}\n` +
+        `تاريخ التوريد: ${dueDate}\n` +
+        `التفاصيل: ${details}\n` +
+        `الموافقة: تم الإقرار بعمولة صفقات 3% عند تعميد PO.`
+      );
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+      status.innerHTML = `<div class="alert alert-success">تم تجهيز الطلب برقم مرجعي <strong>${refCode}</strong> وفتح واتساب للإرسال.</div>`;
+    });
+
+    async function loadSuppliers() {
+      const container = document.getElementById('suppliers-list');
+      const { data, error } = await sb.from('suppliers').select('*').eq('is_verified', true);
+      if (error || !data?.length) {
+        container.innerHTML = `<p class="muted">لا يوجد موردون موثّقون مضافون حالياً.</p>`;
+        return;
+      }
+      container.innerHTML = data.map(s => `
+        <div class="list-item">
+          <strong>${s.name}</strong> <span class="badge">${s.category}</span>
+          <div class="muted">المدينة: ${s.city} | النطاق: ${s.supply_scope || '-'} | MOQ: ${s.moq_note || '-'}</div>
         </div>
-        <p class="muted" style="margin:6px 0;">${s.category} — ${s.city}</p>
-        <p class="muted" style="margin:4px 0;">النطاق: ${s.supply_scope}${s.moq_note ? " | MOQ: " + s.moq_note : ""}</p>
-      </div>
-    `).join("") + `</div>`;
-  }
+      `).join('');
+    }
 
-  // تحميل طلبات الشراء
-  async function loadRfqs() {
-    const box = document.getElementById("rfqsTable");
-    const { data, error } = await sb.from("rfqs").select("*").order("created_at", { ascending: false });
-    if (error) {
-      box.innerHTML = `<p class="muted">تعذر التحميل: ${error.message}</p>`;
-      return;
-    }
-    if (!data || data.length === 0) {
-      box.innerHTML = `<p class="muted">لا توجد طلبات شراء مسجلة بعد.</p>`;
-      return;
-    }
-    box.innerHTML = `
-      <table>
-        <thead><tr><th>المرجع</th><th>التصنيف</th><th>المدينة</th><th>الكمية</th><th>الحالة</th></tr></thead>
-        <tbody>
-          ${data.map(r => `<tr><td><strong>${r.ref_code}</strong></td><td>${r.category}</td><td>${r.city}</td><td>${r.qty_note}</td><td><span class="badge">${r.status}</span></td></tr>`).join("")}
-        </tbody>
-      </table>
-    `;
-  }
+    async function loadMyData() {
+      if (!currentUser) return;
+      const rfqBox = document.getElementById('my-rfqs-list');
+      const { data: rfqs } = await sb.from('rfqs').select('*').eq('user_id', currentUser.id);
+      rfqBox.innerHTML = (rfqs && rfqs.length)
+        ? rfqs.map(r => `<div class="list-item"><strong>${r.ref_code}</strong> — ${r.category} (${r.city})<div class="muted">${r.details}</div></div>`).join('')
+        : `<p class="muted">لا توجد طلبات شراء مسجلة بعد.</p>`;
 
-  // تحميل الصفقات
-  async function loadDeals() {
-    const box = document.getElementById("dealsTable");
-    const { data, error } = await sb.from("deals").select("*").order("created_at", { ascending: false });
-    if (error) {
-      box.innerHTML = `<p class="muted">تعذر التحميل: ${error.message}</p>`;
-      return;
+      document.getElementById('my-deals-list').innerHTML = `<p class="muted">ستظهر هنا الصفقات المعتمدة والعمولات (3%) فور تعميد أمر الشراء (PO).</p>`;
     }
-    if (!data || data.length === 0) {
-      box.innerHTML = `<p class="muted">لا توجد صفقات معتمدة بعد.</p>`;
-      return;
-    }
-    box.innerHTML = `
-      <table>
-        <thead><tr><th>المرجع</th><th>قيمة PO (صافي)</th><th>العمولة (3%)</th><th>المرحلة</th></tr></thead>
-        <tbody>
-          ${data.map(d => `<tr><td><strong>${d.ref_code}</strong></td><td>${Number(d.po_amount_net).toLocaleString()} ر.س</td><td>${Number(d.commission_amount).toLocaleString()} ر.س</td><td><span class="badge">${d.stage}</span></td></tr>`).join("")}
-        </tbody>
-      </table>
-    `;
-  }
 
-  // إضافة مورد جديد (خاص بالإدارة)
-  document.getElementById("addSupplierForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const { error } = await sb.from("suppliers").insert([{
-      owner_id: currentUser.id,
-      name: document.getElementById("supName").value.trim(),
-      category: document.getElementById("supCat").value,
-      city: document.getElementById("supCity").value.trim(),
-      supply_scope: document.getElementById("supScope").value.trim(),
-      moq_note: document.getElementById("supMoq").value.trim() || null,
-      is_verified: document.getElementById("supVerified").checked
-    }]);
-    if (error) return showNotice("تعذر حفظ المورد: " + error.message, "err");
-    showNotice("تم إضافة المورد بنجاح في قاعدة البيانات.");
-    e.target.reset();
+    document.getElementById('supplier-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const payload = {
+        owner_id: currentUser.id,
+        name: document.getElementById('sup-name').value.trim(),
+        category: document.getElementById('sup-category').value,
+        city: document.getElementById('sup-city').value.trim(),
+        supply_scope: document.getElementById('sup-scope').value.trim(),
+        moq_note: document.getElementById('sup-moq').value.trim(),
+        is_verified: document.getElementById('sup-verified').checked
+      };
+      const { error } = await sb.from('suppliers').insert([payload]);
+      const statusBox = document.getElementById('sup-status');
+      if (error) {
+        statusBox.innerHTML = `<div class="alert alert-error">${error.message}</div>`;
+      } else {
+        statusBox.innerHTML = `<div class="alert alert-success">تم حفظ المورد بنجاح في قاعدة البيانات.</div>`;
+        e.target.reset();
+        loadSuppliers();
+      }
+    });
+
+    checkSession();
     loadSuppliers();
-  });
-
-  // بدء التشغيل
-  refreshSession();
-  loadSuppliers();
-</script>
+  </script>
 </body>
 </html>
